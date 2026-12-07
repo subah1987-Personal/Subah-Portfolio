@@ -13,14 +13,22 @@ An AI-powered website builder was hard to understand, especially for people new 
 - Design what the AI says, not only what it shows: prompt instructions behind the assistant's messages, including recovery states for failed uploads, unavailable links, missing assets and interrupted generation.
 
 ## Deliverables
+- [Clickable web prototype](app/), a working version of the redesigned flow with simulated AI ([live demo](https://subah1987-personal.github.io/Subah-Portfolio/))
 - [Interactive Figma prototype](https://www.figma.com/proto/7puD19uZ4Rie3pBiJ0rv3N/AI-Website-Builder)
 - [Figma designs](https://www.figma.com/design/7puD19uZ4Rie3pBiJ0rv3N/AI-Website-Builder)
-- Sample prompt instructions with matching assistant messages (to be added to `prompts/`)
+- [Prompt instructions and assistant messages](prompts/), including recovery states
+
+## What's in this folder
+
+```
+app/       React and TypeScript prototype (see app/README.md to run it)
+prompts/   System prompt, stage instructions and sample assistant messages
+```
 
 ## Outcome
 The improvements were not validated as shipped product outcomes. Possible measures include task completion, progression through the builder, and use of editing controls.
 
 ## Tools
-Figma
+Figma, React, TypeScript, Vite
 
 [Full case study](https://www.subahsportfolio.com/ai-website-build)
