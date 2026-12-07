@@ -1,0 +1,30 @@
+# Subah Shekar · AI Design Builder
+
+**Design thinking meets AI-powered execution.**
+
+I'm a content strategist, UX designer and AI-assisted builder with 16+ years of experience. This repository is home for my independent projects, which combine product strategy, UX research, interaction design, content strategy and AI-assisted prototyping.
+
+- Portfolio: [subahsportfolio.com](https://www.subahsportfolio.com)
+- LinkedIn: [linkedin.com/in/subah](https://www.linkedin.com/in/subah/)
+
+## Projects
+
+| Project | Focus | Status |
+| --- | --- | --- |
+| [Simplifying AI-powered website creation](projects/ai-website-builder/) | Product UX, AI interaction design | Case study and Figma prototype |
+| [Scaling UX content quality with AI](projects/ai-content-quality-skill/) | Content strategy, AI governance | Claude Skill, being added |
+| [Designing AI support for sensitive financial information](projects/ai-financial-support/) | Conversational design, content strategy | In progress |
+| [Rethinking an everyday digital experience](projects/everyday-experience-redesign/) | Product design, accessibility | In progress |
+
+## Repository layout
+
+```
+projects/
+  <project-name>/
+    README.md    Problem, approach, tools, deliverables and status
+    ...          Prompts, skill files, prototypes or code for the project
+```
+
+## Other work
+
+My client content design case studies (fintech onboarding, identity verification, KYC and KYB, and more) are on my [Content Design page](https://www.subahsportfolio.com/content-design).
