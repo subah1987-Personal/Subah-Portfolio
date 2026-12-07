@@ -27,4 +27,4 @@ projects/
 
 ## Other work
 
-My client content design case studies (fintech onboarding, identity verification, KYC and KYB, and more) are on my [Content Design page](https://www.subahsportfolio.com/content-design).
+My content design focused case studies (fintech onboarding, identity verification, KYC and KYB, and more) are on my [Content Design page](https://www.subahsportfolio.com/content-design).
