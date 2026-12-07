@@ -1,62 +1,79 @@
-export type StartPath = 'template' | 'brand'
+export type Screen =
+  | 'home'
+  | 'empty-catalog'
+  | 'vibe'
+  | 'direction'
+  | 'brand-gen'
+  | 'board'
+  | 'site-gen'
+  | 'site-interrupted'
+  | 'dashboard'
 
-export type StepId = 'start' | 'inputs' | 'generating' | 'board' | 'site'
+export type BuildPath = 'template' | 'brand'
 
-export type TemplateId = 'studio' | 'fresh' | 'bold'
+export type TemplateId = 'clinical-calm' | 'saturated-tech' | 'soft-pop' | 'brutalist-grid' | 'pastel-utility'
+
+/** Five colors, light to dark for light themes: background, surface, accent, accent 2, ink. */
+export type Palette = [string, string, string, string, string]
 
 export interface Template {
   id: TemplateId
   name: string
-  bestFor: string
-  palette: string[]
-  fontPairId: string
+  style: string
+  headingFont: string
+  bodyFont: string
+  palette: Palette
+  dark?: boolean
+  tone: string
+  paletteName: string
 }
 
-export interface FontPair {
+export type UploadStatus = 'uploading' | 'uploaded' | 'failed'
+
+export interface BrandAsset {
   id: string
   name: string
-  heading: string
-  body: string
-  mood: string
+  size: number
+  dataUrl: string | null
+  isLogo: boolean
+  status: UploadStatus
 }
 
-export interface BrandInputs {
-  businessName: string
-  description: string
-  templateId: TemplateId | null
-  logoDataUrl: string | null
-  logoFileName: string | null
-  colors: string[]
-  inspirationUrl: string
-  toneWords: string[]
+export interface Reference {
+  id: string
+  kind: 'file' | 'link'
+  name: string
+  size: number
+  dataUrl: string | null
+  status: UploadStatus | 'saved' | 'unavailable'
+  progress: number
 }
 
 export interface BrandBoard {
-  palette: string[]
-  fontPairId: string
-  toneWords: string[]
+  brandName: string
   tagline: string
+  description: string
+  personality: string
+  tone: string
+  palette: Palette
+  headingFont: string
+  bodyFont: string
   logoDataUrl: string | null
-  paletteSource: 'logo' | 'colors' | 'template' | 'description'
-}
-
-export type GenerationStageId = 'reading' | 'palette' | 'type' | 'board'
-
-export interface GenerationState {
-  completed: GenerationStageId[]
-  interrupted: boolean
-}
-
-export interface SiteContent {
-  headline: string
-  about: string
+  artImages: string[]
+  appearance: 'light' | 'dark'
+  paletteSource: 'assets' | 'template' | 'default'
 }
 
 export interface AppState {
-  step: StepId
-  path: StartPath | null
-  inputs: BrandInputs
-  generation: GenerationState
+  screen: Screen
+  path: BuildPath | null
+  templateId: TemplateId | null
+  assets: BrandAsset[]
+  references: Reference[]
+  description: string
   board: BrandBoard | null
-  site: SiteContent | null
+  siteStage: number
+  catalogCount: number
+  siteBuilt: boolean
+  resume: Screen | null
 }

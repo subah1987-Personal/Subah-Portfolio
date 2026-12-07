@@ -1,45 +1,49 @@
 import type { AppState } from '../types'
 
-const KEY = 'ai-website-builder:v1'
+const KEY = 'ai-website-builder:v2'
 
 export const initialState: AppState = {
-  step: 'start',
+  screen: 'home',
   path: null,
-  inputs: {
-    businessName: '',
-    description: '',
-    templateId: null,
-    logoDataUrl: null,
-    logoFileName: null,
-    colors: [],
-    inspirationUrl: '',
-    toneWords: [],
-  },
-  generation: { completed: [], interrupted: false },
+  templateId: null,
+  assets: [],
+  references: [],
+  description: '',
   board: null,
-  site: null,
+  siteStage: 0,
+  catalogCount: 24,
+  siteBuilt: false,
+  resume: null,
 }
 
 export function loadState(): AppState | null {
   try {
     const raw = localStorage.getItem(KEY)
-    if (!raw) return null
-    const parsed = JSON.parse(raw) as AppState
-    return parsed.step ? parsed : null
+    return raw ? { ...initialState, ...(JSON.parse(raw) as AppState) } : null
   } catch {
     return null
   }
 }
 
-export function saveState(state: AppState): void {
+export function saveState(state: AppState) {
   try {
     localStorage.setItem(KEY, JSON.stringify(state))
   } catch {
-    // Storage full or blocked: the prototype still works, it just won't resume.
+    // Storage full (large images) or blocked: the prototype still works, it just won't resume.
+    try {
+      const slim = {
+        ...state,
+        assets: state.assets.map((a) => ({ ...a, dataUrl: null })),
+        references: state.references.map((r) => ({ ...r, dataUrl: null })),
+      }
+      localStorage.setItem(KEY, JSON.stringify(slim))
+    } catch {
+      // ignore
+    }
   }
 }
 
-export function clearState(): void {
+export function clearState() {
   try {
     localStorage.removeItem(KEY)
   } catch {
