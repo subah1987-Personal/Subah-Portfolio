@@ -51,17 +51,7 @@ Six recovery states from the Figma file, which you can trigger from **Demo contr
 - Generation interrupted
 
 ### Copy
-Screen copy, assistant messages and recovery messages are taken word for word from Figma. The [prompt instructions](prompts/) behind the assistant's messages are documented alongside the messages they produced.
-
-### Still in draft
-These parts aren't in the Figma file, so they were written for the prototype and are marked `DRAFT` in [`app/src/content/copy.ts`](app/src/content/copy.ts):
-
-- Answers to the assistant's suggested questions (the "Ask me" chips)
-- The "Try again" button on the interrupted generation screen
-- The assistant message on the brand board and during site generation
-- The "Welcome back" message when you return to saved progress
-- The reply when someone types their own question (the prototype only answers the suggested ones)
-- The prototype bar at the top of the page, which links to the case study and holds the demo controls
+Screen copy, assistant messages and recovery messages are taken word for word from Figma. The [prompt instructions](prompts/) behind the assistant's messages are documented alongside the messages they produced. Where the prototype needed copy the Figma file doesn't have, such as answers to the assistant's suggested questions, I wrote it to the same prompt rules.
 
 Product photography from Figma is replaced with simple illustrations.
 
@@ -72,8 +62,8 @@ app/       React and TypeScript prototype (see app/README.md to run it)
 prompts/   Prompt instructions and the assistant messages they produced
 ```
 
-## Outcome
-The improvements were not validated as shipped product outcomes. Possible measures include task completion, progression through the builder, and use of editing controls.
+## Outcome and next steps
+This was a self-initiated assignment, so it wasn't shipped or tested with users. If it were, I'd measure how many people finish the builder, time to a first brand board, how often people edit the board before building, and how many recover after a failed upload or an interrupted generation.
 
 ## Tools
 Figma, React, TypeScript, Vite, GitHub Pages

@@ -2,7 +2,7 @@
 
 The assistant's messages were designed as prompt instructions, not static copy. Each prompt below comes from the Figma file (Assignment page), followed by the message it produced, as used in the [prototype](../app).
 
-All copy in the app lives in [`app/src/content/copy.ts`](../app/src/content/copy.ts). Messages from Figma are used word for word. Answers to the suggested questions ("Ask me" chips) aren't in Figma; they're marked `DRAFT` in that file.
+All copy in the app lives in [`app/src/content/copy.ts`](../app/src/content/copy.ts). Messages from Figma are used word for word. Answers to the suggested questions ("Ask me" chips) aren't in Figma; I wrote them for the prototype to the same prompt rules.
 
 ## 1. Starting point ("How would you like to build your site?")
 
@@ -60,7 +60,7 @@ All copy in the app lives in [`app/src/content/copy.ts`](../app/src/content/copy
 
 | Stage | Status | Detail |
 | --- | --- | --- |
-| Brand board | Analyzing brand assets... | Reading your logo, catalogue and inspirations |
+| Brand board | Analyzing brand assets... | Reading your logo, catalog and inspirations |
 | | Defining visual direction... | Finding a visual language for science-led care |
 | | Building the color palette... | Balancing warm neutrals and complementary tones |
 | | Matching typography... | Pairing expressive headlines with clear, readable text |

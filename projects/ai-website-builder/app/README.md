@@ -38,7 +38,7 @@ Open **Demo controls** in the bar at the top of the page to trigger them:
 
 ## Code map
 
-- `src/content/copy.ts`: every piece of interface copy and every assistant message. Copy from Figma is word for word; drafted copy is marked `DRAFT`.
+- `src/content/copy.ts`: every piece of interface copy and every assistant message. Copy from Figma is word for word; copy written for the prototype is marked as such in comments.
 - `src/content/templates.ts`: the five templates and their fonts and colors.
 - `src/lib/brand.ts`: the simulated AI (palette from images, logo detection, brand board).
 - `src/screens/`: one component per screen.

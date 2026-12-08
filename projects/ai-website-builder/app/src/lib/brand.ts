@@ -106,7 +106,7 @@ export async function createBrandBoard(state: AppState): Promise<BrandBoard> {
     brandName: account.company,
     tagline: 'Science-led care for your next chapter',
     description:
-      description || 'Give women over 45 the unhurried, personalised care they were promised.',
+      description || 'Give women over 45 the unhurried, personalized care they were promised.',
     personality: template ? template.style : 'Trusted & professional',
     tone: template?.tone ?? 'Calm & direct',
     palette,
