@@ -3,7 +3,7 @@
 // Screen copy, assistant messages and recovery messages come from the Figma
 // file (Prototype and Assignment pages). Answers to the suggested questions
 // ("chips") are not in Figma; they are drafts written to the same prompt
-// rules and are marked DRAFT below.
+// rules and are marked "Written for the prototype" below.
 
 export interface Chip {
   label: string
@@ -17,6 +17,16 @@ export interface AssistantContent {
   chipsLabel: string
   chips: Chip[]
   placeholder: string
+}
+
+// Written for the prototype (not in Figma). Frames the live link for people arriving from a job
+// application, and holds the demo controls so they don't cover the UI.
+export const prototypeBar = {
+  label: 'Concept prototype by Subah Shekar',
+  note: 'The AI is simulated. Try the flow, or trigger the recovery states in Demo controls.',
+  caseStudy: 'Read the case study',
+  caseStudyUrl: 'https://www.subahsportfolio.com/ai-website-build',
+  demo: 'Demo controls',
 }
 
 export const account = {
@@ -53,7 +63,7 @@ export const home = {
     },
     paid: {
       title: 'Get paid',
-      body: 'Add the bank account where xyz sends your earnings. Takes about two minutes.',
+      body: 'Add the bank account where we send your earnings. Takes about two minutes.',
     },
   },
 }
@@ -96,7 +106,7 @@ export const vibe = {
     ],
     chipsLabel: 'Try',
     chips: [
-      // DRAFT answers
+      // Written for the prototype (not in Figma)
       {
         label: 'Start with a template',
         answer:
@@ -167,7 +177,7 @@ export const direction = {
 }
 
 const directionChips: Chip[] = [
-  // DRAFT answers
+  // Written for the prototype (not in Figma)
   {
     label: 'Which assets should I upload?',
     answer:
@@ -250,7 +260,7 @@ export const directionAssistant = {
     ],
     chipsLabel: 'Ask me',
     chips: [
-      // DRAFT answers
+      // Written for the prototype (not in Figma)
       {
         label: 'What logo formats work?',
         answer: 'SVG works best because it stays sharp at any size. PNG with a transparent background is fine too.',
@@ -284,7 +294,7 @@ export const emptyCatalog = {
     ],
     chipsLabel: 'Ask me',
     chips: [
-      // DRAFT answers
+      // Written for the prototype (not in Figma)
       { label: 'How do I add products?', answer: 'Select Add products to pick from the marketplace, or go to Catalog to add your own one at a time.' },
       { label: 'Can I import a catalog?', answer: 'Yes. In Catalog, choose Import and upload a CSV. I’ll match the columns for you.' },
       { label: 'What products can I sell?', answer: 'Anything in Browse products under Marketplace, plus your own products once a partner clinic approves them.' },
@@ -296,7 +306,7 @@ export const emptyCatalog = {
 
 export const brandGen = {
   stages: [
-    { status: 'Analyzing brand assets...', detail: 'Reading your logo, catalogue and inspirations' },
+    { status: 'Analyzing brand assets...', detail: 'Reading your logo, catalog and inspirations' },
     { status: 'Defining visual direction...', detail: 'Finding a visual language for science-led care' },
     { status: 'Building the color palette...', detail: 'Balancing warm neutrals and complementary tones' },
     { status: 'Matching typography...', detail: 'Pairing expressive headlines with clear, readable text' },
@@ -312,7 +322,7 @@ export const brandGen = {
     ],
     chipsLabel: 'What happens next',
     chips: [
-      // DRAFT answers
+      // Written for the prototype (not in Figma)
       { label: 'Review the brand board', answer: 'When this finishes, you’ll see your logo, colors, fonts and art direction on one page, with a preview of your site.' },
       { label: 'Edit colors and typography', answer: 'Every section of the brand board has an Edit button. Changes show in the site preview straight away.' },
       { label: 'Preview the site before launch', answer: 'Yes. After the brand board, I build a draft site. Nothing is published until you choose to publish it.' },
@@ -353,7 +363,7 @@ export const board = {
   assistant: {
     conversation: 'New conversation',
     message: [
-      // DRAFT: not in Figma (the board screen opens the agent on demand)
+      // Written for the prototype (not in Figma;the board screen opens the agent on demand)
       'This is the direction I’ll use for your site. Use the Edit buttons to change anything, and the preview below updates as you go.',
     ],
     chipsLabel: 'Ask me',
@@ -379,10 +389,10 @@ export const siteGen = {
     status: 'Interrupted during finalization · Progress saved',
     preview: 'Saved site preview',
     previewStatus: 'Not yet complete · Not published',
-    retry: 'Try again', // DRAFT: no action shown in Figma
+    retry: 'Try again', // Written for the prototype: no action shown in Figma
   },
   assistant: {
-    // DRAFT: the Figma screens show an Ask agent button here but no panel
+    // Written for the prototype: the Figma screens show an Ask agent button here but no panel
     conversation: 'While we build',
     message: [
       'We’re turning your brand board into a draft site: theme first, then your assets, pages and final checks.',
@@ -438,10 +448,10 @@ export const dashboard = {
 }
 
 export const chatFallback =
-  // DRAFT
+  // Written for the prototype (not in Figma)
   'This prototype answers the suggested questions above. In the full product, I’d answer this one directly.'
 
-export const restored = 'Welcome back. Your progress was saved, so you can pick up where you left off.' // DRAFT
+export const restored = 'Welcome back. Your progress was saved, so you can pick up where you left off.' // Written for the prototype (not in Figma)
 
 function numberWord(n: number) {
   return ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'][n] ?? String(n)
