@@ -2336,28 +2336,73 @@
 }
 
 /* ============ Demo controls ============ */
-.demo {
-  position: fixed;
-  left: 12px;
-  bottom: 12px;
-  z-index: 40;
-  display: grid;
-  gap: 8px;
-  width: 250px;
-  padding: 12px 14px;
-  border: 1px dashed #8a8a92;
-  border-radius: 12px;
-  background: rgb(255 255 255 / 0.96);
-  box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
-  font-size: 12px;
+/* ============ Prototype bar and demo controls ============ */
+.proto-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+  padding: 7px 16px;
+  background: #1c1c1e;
+  color: #e9e9ec;
+  font-size: 12.5px;
 }
 
-.demo.is-closed {
-  width: auto;
+.proto-bar__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.proto-bar__note {
+  color: #b9b9c0;
+}
+
+.proto-bar__links {
+  display: flex;
+  gap: 14px;
+  margin-left: auto;
+}
+
+.proto-bar a,
+.proto-bar button {
   padding: 0;
   border: 0;
   background: none;
-  box-shadow: none;
+  color: #9cc2ff;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.proto-bar a:hover,
+.proto-bar button:hover {
+  color: #fff;
+}
+
+.proto-bar a:focus-visible,
+.proto-bar button:focus-visible {
+  outline: 2px solid #9cc2ff;
+  outline-offset: 2px;
+}
+
+.demo {
+  position: fixed;
+  right: 12px;
+  top: 44px;
+  z-index: 40;
+  display: grid;
+  gap: 8px;
+  width: 260px;
+  padding: 12px 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.98);
+  box-shadow: 0 10px 32px rgb(0 0 0 / 0.14);
+  font-size: 12px;
 }
 
 .demo__head {
@@ -2391,18 +2436,6 @@
   justify-self: start;
   color: var(--blue-ink);
   font-size: 12px;
-}
-
-.demo__open {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border: 1px dashed #8a8a92;
-  border-radius: 999px;
-  background: #fff;
-  font-size: 12px;
-  cursor: pointer;
 }
 
 /* ============ Smaller screens ============ */
@@ -2491,9 +2524,138 @@
     margin-top: -90px;
   }
 
+  .proto-bar__note {
+    display: none;
+  }
+
+  .proto-bar__links {
+    margin-left: 0;
+  }
+
   .demo {
     left: 8px;
+    right: 8px;
+    top: auto;
     bottom: 8px;
+    width: auto;
+  }
+
+  /* Home: keep the illustrations clear of the card actions */
+  .home-card {
+    min-height: 0;
+  }
+
+  .home-card h2,
+  .home-card p {
+    padding-right: 52px;
+  }
+
+  .home-card__art {
+    top: 18px;
+    right: 18px;
+    bottom: auto;
+    width: 44px;
+    height: 44px;
+  }
+
+  .home-card__actions {
+    margin-top: 16px;
+  }
+
+  /* Builder footer: primary action first, full width */
+  .builder__footer {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .builder__footer-right {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .builder__footer-right .btn {
+    justify-content: center;
+  }
+
+  .builder__footer-left {
+    align-self: flex-start;
+  }
+
+  .assistant {
+    height: auto;
+    min-height: 420px;
+  }
+
+  /* Generation: keep status text readable over the orbit */
+  .orbit {
+    width: min(500px, 92vw);
+  }
+
+  .orbit__center {
+    inset: 18%;
+    gap: 6px;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(247 249 254 / 0.95) 75%, rgb(247 249 254 / 0));
+  }
+
+  .orbit__brand {
+    font-size: 18px;
+    line-height: 1.2;
+  }
+
+  .orbit__status {
+    font-size: 13px;
+    margin-top: 0;
+  }
+
+  .orbit__detail {
+    width: 110%;
+    font-size: 11.5px;
+  }
+
+  .orbit__glyph {
+    font-size: 20px;
+    opacity: 0.55;
+  }
+
+  /* Brand board */
+  .board__top {
+    flex-wrap: wrap;
+  }
+
+  .board__name {
+    flex-basis: 100%;
+  }
+
+  .board__preview-only {
+    margin-left: 0;
+  }
+
+  .look {
+    height: auto;
+  }
+
+  .look__front {
+    display: none;
+  }
+
+  .look__back {
+    position: relative !important;
+    top: 0;
+    width: 100%;
+    opacity: 1;
+  }
+
+  /* Sites dashboard */
+  .dash__head {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .dash__crumb {
+    font-size: 16px;
   }
 }
 

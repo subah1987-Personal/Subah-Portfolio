@@ -3,6 +3,7 @@ import { FlaskConical, X } from 'lucide-react'
 import { AppShell } from './components/AppShell'
 import { LeaveDialog } from './components/Dialog'
 import { createBrandBoard, IMAGE_TYPES, looksLikeLogo, MAX_UPLOAD_BYTES, newId, readAsDataUrl, wait } from './lib/brand'
+import { prototypeBar } from './content/copy'
 import { clearState, initialState, loadState, saveState } from './lib/storage'
 import { BrandBoardScreen } from './screens/BrandBoardScreen'
 import { BrandDirection } from './screens/BrandDirection'
@@ -292,6 +293,20 @@ export default function App() {
 
   return (
     <div className="app" ref={main}>
+      <div className="proto-bar" role="note">
+        <span className="proto-bar__label">
+          <FlaskConical size={13} aria-hidden="true" /> {prototypeBar.label}
+        </span>
+        <span className="proto-bar__note">{prototypeBar.note}</span>
+        <span className="proto-bar__links">
+          <a href={prototypeBar.caseStudyUrl} target="_blank" rel="noreferrer">
+            {prototypeBar.caseStudy}
+          </a>
+          <button type="button" aria-expanded={demoOpen} aria-controls="demo-controls" onClick={() => setDemoOpen((o) => !o)}>
+            {prototypeBar.demo}
+          </button>
+        </span>
+      </div>
       {inShell ? (
         <AppShell
           active={s.screen === 'dashboard' ? 'Sites' : 'Home'}
@@ -308,49 +323,43 @@ export default function App() {
 
       {leaving && <LeaveDialog onLeave={leave} onStay={() => setLeaving(false)} />}
 
-      <aside className={`demo${demoOpen ? '' : ' is-closed'}`} aria-label="Prototype demo controls">
-        {demoOpen ? (
-          <>
-            <div className="demo__head">
-              <strong>
-                <FlaskConical size={14} /> Demo controls
-              </strong>
-              <button type="button" className="icon-button icon-button--tiny" aria-label="Hide demo controls" onClick={() => setDemoOpen(false)}>
-                <X size={14} />
-              </button>
-            </div>
-            <p>Trigger the recovery states from the design.</p>
-            <label>
-              <input
-                type="checkbox"
-                checked={s.catalogCount === 0}
-                onChange={(e) => set({ catalogCount: e.target.checked ? 0 : 24 })}
-              />
-              Start with an empty catalog
-            </label>
-            <label>
-              <input type="checkbox" checked={demo.failNextLink} onChange={(e) => setDemo({ ...demo, failNextLink: e.target.checked })} />
-              Next inspiration link can’t be opened
-            </label>
-            <label>
-              <input type="checkbox" checked={demo.failNextUpload} onChange={(e) => setDemo({ ...demo, failNextUpload: e.target.checked })} />
-              Next reference upload fails
-            </label>
-            <label>
-              <input type="checkbox" checked={demo.interruptSite} onChange={(e) => setDemo({ ...demo, interruptSite: e.target.checked })} />
-              Interrupt site generation
-            </label>
-            <p className="demo__hint">No logo: upload brand assets without “logo” in the file name.</p>
-            <button type="button" className="text-button" onClick={reset}>
-              Reset prototype
+      {demoOpen && (
+        <aside id="demo-controls" className="demo" aria-label="Prototype demo controls">
+          <div className="demo__head">
+            <strong>
+              <FlaskConical size={14} /> {prototypeBar.demo}
+            </strong>
+            <button type="button" className="icon-button icon-button--tiny" aria-label="Hide demo controls" onClick={() => setDemoOpen(false)}>
+              <X size={14} />
             </button>
-          </>
-        ) : (
-          <button type="button" className="demo__open" onClick={() => setDemoOpen(true)}>
-            <FlaskConical size={14} /> Demo
+          </div>
+          <p>Trigger the recovery states from the design.</p>
+          <label>
+            <input
+              type="checkbox"
+              checked={s.catalogCount === 0}
+              onChange={(e) => set({ catalogCount: e.target.checked ? 0 : 24 })}
+            />
+            Start with an empty catalog
+          </label>
+          <label>
+            <input type="checkbox" checked={demo.failNextLink} onChange={(e) => setDemo({ ...demo, failNextLink: e.target.checked })} />
+            Next inspiration link can’t be opened
+          </label>
+          <label>
+            <input type="checkbox" checked={demo.failNextUpload} onChange={(e) => setDemo({ ...demo, failNextUpload: e.target.checked })} />
+            Next reference upload fails
+          </label>
+          <label>
+            <input type="checkbox" checked={demo.interruptSite} onChange={(e) => setDemo({ ...demo, interruptSite: e.target.checked })} />
+            Interrupt site generation
+          </label>
+          <p className="demo__hint">No logo: upload brand assets without “logo” in the file name.</p>
+          <button type="button" className="text-button" onClick={reset}>
+            Reset prototype
           </button>
-        )}
-      </aside>
+        </aside>
+      )}
     </div>
   )
 }

@@ -19,6 +19,16 @@ export interface AssistantContent {
   placeholder: string
 }
 
+// DRAFT: not in Figma. Frames the live link for people arriving from a job
+// application, and holds the demo controls so they don't cover the UI.
+export const prototypeBar = {
+  label: 'Concept prototype by Subah Shekar',
+  note: 'The AI is simulated. Try the flow, or trigger the recovery states in Demo controls.',
+  caseStudy: 'Read the case study',
+  caseStudyUrl: 'https://www.subahsportfolio.com/ai-website-build',
+  demo: 'Demo controls',
+}
+
 export const account = {
   user: 'Adam',
   company: 'ACME Health Inc.',

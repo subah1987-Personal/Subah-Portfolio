@@ -27,7 +27,7 @@ The assistant panel on the right has the messages from Figma. Its suggested ques
 
 ## Recovery states
 
-Open **Demo** in the bottom-left corner to trigger them:
+Open **Demo controls** in the bar at the top of the page to trigger them:
 
 - **Empty catalog:** "Start with an empty catalog", then select Build my site.
 - **Inspiration link can't be read:** turn it on, then add a link.
