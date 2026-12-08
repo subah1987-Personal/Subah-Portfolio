@@ -16,8 +16,21 @@ Ten enterprise UX examples (error messages, instructions, button labels). The fi
 ## Outcome
 A content review Skill grounded in published guidelines, with structured recommendations and safeguards for human review. Deciding when to change content, and when to leave it alone, remains a design decision.
 
-## Deliverables (to be added)
-- `skill/SKILL.md`: the Claude Skill
+## What's in this folder
+
+```
+content-design-audit/
+  .claude-plugin/plugin.json                    Plugin manifest
+  skills/content-design-audit/SKILL.md          The Claude Skill: voice, tone and writing rules
+  skills/content-design-audit/extract guidelines  Instruction to extract rules from the Microsoft Writing Style Guide
+```
+
+This is a copy of the `content-design-audit` Skill from my Claude account. It isn't kept in sync automatically, so changes made in Claude are copied here by hand.
+
+### Try it
+Zip the `content-design-audit` folder and upload it as a Skill in Claude's settings, or copy `skills/content-design-audit/` into `~/.claude/skills/` to use it with Claude Code. Then ask Claude to review a piece of interface copy.
+
+### Still to be added
 - `rules/`: the 30 content rules
 - `examples/`: test inputs and results
 
