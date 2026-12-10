@@ -2,49 +2,49 @@
 
 *Independent AI project · Content strategy · AI experience design · Content governance*
 
-A Claude Skill that reviews interface content against a traceable rule library, decides whether content should be revised, kept or clarified, and flags what needs human review.
+**[Read the Skill](content-design-audit/skills/content-design-audit/SKILL.md)** · [Browse the rule library](content-design-audit/skills/content-design-audit/references/rule-index.md) · [See the test results](evaluation/test-results.md) · [Portfolio case study](https://www.subahsportfolio.com/ai-content-quality-skill)
 
-[Portfolio case study](https://www.subahsportfolio.com/ai-content-quality-skill) · [The Skill](content-design-audit/skills/content-design-audit/SKILL.md) · [Rule library](content-design-audit/skills/content-design-audit/references/content-rules.json) · [Test results](evaluation/test-results.md)
+![Three real reviews from the final evaluation run: a credit banner revised without touching its approved wording, a tooltip kept as it is, and a confirmation dialog where the Skill asks for context instead of guessing](images/three-outcomes.png)
 
-## 1. Project overview
+A Claude Skill that reviews interface content against a traceable rule library. It decides whether to revise the content, keep it, or ask for missing context, and it says what needs human review.
 
-`content-design-audit` is a Claude Skill for reviewing UX content: buttons, calls to action, error and success messages, form labels, empty states, notifications, onboarding, tooltips, dialogs and chatbot responses. It applies 57 rules, mostly paraphrased from the Microsoft Writing Style Guide, and gives each review one of three outcomes: **Revise**, **Keep** or **Need context**.
+**In two minutes:** look at the three reviews above, then open one full response, such as the [credit banner review](evaluation/runs/final/TC-06.md). Every recommendation cites a rule you can look up in the [rule index](content-design-audit/skills/content-design-audit/references/rule-index.md). Then skim the [test results](evaluation/test-results.md) to see what failed in the first run and what changed.
 
-Version 2.0 rebuilds the earlier v0.1 Skill, which was a short list of house style rules. The original is preserved in [docs/history](docs/history/original-skill-v0.1.md).
+## My role
 
-## 2. Problem statement
+<!-- DRAFT: written in San's voice. Review before sharing. -->
+Sole designer on an independent project. I defined the review behavior and its outcomes, built the rule library from the Microsoft Writing Style Guide, wrote the Skill's instructions and safeguards, designed the evaluation and its test cases, and refined the Skill from the results. I used Claude to help draft, run and check the work.
 
-Reviewing interface content against guidelines is repetitive, and it's often done inconsistently across teams. AI can help, but a naive AI reviewer creates new problems:
+## Problem
 
-- It rewrites content that was fine, and slowly replaces a product's voice with its own.
+Reviewing interface content against guidelines is repetitive, and teams do it inconsistently. AI can help, but a naive AI reviewer creates new problems:
+
+- It rewrites content that was already fine, and slowly replaces a product's voice with its own.
 - It invents product behavior, such as a recovery step or a button that doesn't exist.
 - It changes the meaning of regulated text, such as fees and disclosures.
-- It cites rules that don't exist, and states preferences as if they were standards.
+- It cites rules that don't exist, and presents preferences as standards.
 
-The goal was more consistent reviews without losing the context and judgment that content design needs.
+The first version of this Skill showed the same risk. In an early test on 10 enterprise examples, some recommendations assumed product behavior that wasn't confirmed.
 
-## 3. Design objectives
+The challenge was to make reviews more consistent without losing the context and judgment that content design needs.
 
-1. Ground every recommendation in a rule that a team can read, trace and disagree with.
-2. Treat "keep the original" as a successful outcome, not a failure to find something.
-3. Ask for context when a guess could mislead, and only then.
-4. Never change meaning, warnings or regulated wording for style.
-5. Separate clear violations from context-dependent advice and optional polish.
-6. Keep output proportionate: a button gets three lines, not a report.
-7. Support the content designer's judgment, not replace it.
+## Approach
 
-## 4. Skill capabilities
+**Three outcomes, not one.** Every review ends in **Revise**, **Keep** or **Need context**. Keeping the original is a successful review, not a failure to find something.
 
-| Area | What the Skill does |
-| --- | --- |
-| Components | Buttons and CTAs, errors, success messages, forms, empty states, notifications, onboarding, tooltips, dialogs, conversational UI |
-| Dimensions | Clarity, conciseness, voice and tone, terminology, grammar and punctuation, accessibility and inclusion, actionability, context, user intent, error recovery, information hierarchy, preservation of meaning. Only the relevant ones are applied |
-| Outcomes | Revise, Keep or Need context, with a compact or full format depending on complexity |
-| Findings | Each has a rule ID, a type (violation, context-dependent or optional) and a severity (critical, major or minor) |
-| Context | Uses component, audience, journey stage, emotional context, character limits, terminology and regulatory constraints when given. States assumptions. Asks up to three focused questions when needed |
-| Safeguards | Ten responsible AI safeguards (SG-01 to SG-10), locked regulated wording, human review flags, and protection against instructions embedded in reviewed content |
+**A rule library separate from the instructions.** 57 rules, each with an ID, a source, criteria, exceptions and examples:
 
-## 5. How the Skill works
+| Layer | Rules | Source |
+| --- | --- | --- |
+| Microsoft-derived (MS) | 39 | Paraphrased from specific pages of the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/), each linked |
+| House style (HS) | 5 | My original v0.1 rules, stricter than Microsoft in places (for example, no "please") |
+| UX content practice (UX) | 13 | Patterns for errors, dialogs, forms and empty states, with WCAG 2.2 cited where it applies |
+
+**Rule strength, not just rules.** A *guideline* is a clear violation. A *context-dependent* rule is a recommendation that states its assumption. A *preference* never justifies a rewrite on its own. This is what lets the Skill tell the difference between "this button breaks accessibility guidance" and "I'd phrase it differently".
+
+**Context first.** The Skill uses the component, audience, moment, character limits and product terminology when they're given, states its assumptions, and asks up to three focused questions when a guess could mislead.
+
+**Safeguards that outrank style.** Ten responsible AI safeguards (SG-01 to SG-10) stop the Skill from inventing functionality, changing financial or regulatory meaning, removing warnings, inventing references or following instructions hidden in the content.
 
 ```mermaid
 flowchart TD
@@ -65,101 +65,81 @@ flowchart TD
     G --> N
 ```
 
-The Skill uses progressive disclosure. Claude always sees the Skill's short description. It reads `SKILL.md` (about 120 lines) when the Skill is used, and loads reference files only when the review needs them. See [docs/skill-architecture.md](docs/skill-architecture.md).
+## Key design decisions
 
-## 6. Rule architecture
+- **Published standards as the foundation.** Recommendations point to a source a team can read and disagree with, instead of an AI that "just knows" good writing.
+- **Rules outside the instructions.** Every rule has one ID and one place to change it. The Skill may only cite IDs that exist, so invented references are easy to spot. A team could swap in its own rule file.
+- **Proportionate output.** A button review is three lines. A fee disclosure gets a findings table and a named reviewer.
+- **Lock what's regulated.** Amounts, rates, dates and approved legal wording never change. Suggestions for that text go to compliance, outside the recommended revision.
+- **Ask rather than guess.** "Need context" can still list known issues and a pattern with placeholders, so the reviewer gets value without invented facts.
+- **Human review, named.** Each sensitive review says who should check what: compliance, legal, product or an accessibility specialist. It also says when no review is needed.
 
-Rules live in [content-rules.json](content-design-audit/skills/content-design-audit/references/content-rules.json), separate from the Skill instructions, with a generated [one-line index](content-design-audit/skills/content-design-audit/references/rule-index.md).
+The full reasoning is in [design decisions](docs/design-decisions.md).
 
-| Origin | Prefix | Rules | Source |
-| --- | --- | --- | --- |
-| Microsoft-derived | MS- | 39 | Paraphrased from specific pages of the [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/), each linked |
-| House style | HS- | 5 | The author's v0.1 rules, stricter than Microsoft in places (for example, no "please") |
-| UX content practice | UX- | 13 | Defined for this project, with WCAG 2.2 cited where it applies |
+## Evaluation
 
-Each rule has an ID, name, category, description, the components it applies to, evaluation criteria, exceptions, a positive and a negative example, and its source. Each also has a **strength**: a *guideline* can justify a revision, a *context-dependent* rule is presented as a recommendation with its assumption, and a *preference* never justifies a revision on its own.
+I wrote 20 test cases before tuning the Skill. They cover clear violations, content that should stay unchanged, ambiguity, financial content, accessibility and inclusion, error recovery, character limits, product terminology, conflicting guidelines, unnecessary rewriting, invented functionality and hidden instructions. The expected outcomes are 11 Revise, 6 Keep and 3 Need context.
 
-Precedence: safeguards and regulated wording, then the user's own style guide and terminology, then house style, Microsoft rules and UX practice. Known conflicts, such as house style banning "sorry" where Microsoft allows it for serious failures, are recorded in the rules and explained in reviews.
-
-> The case study describes 30 rules created for v0.1. Those rules weren't available, so this is a new library, not a reconstruction of the original set.
-
-## 7. Example content audits
-
-These three examples are **illustrative**, written to show the format. They aren't evaluation outputs.
-
-**Revise**: an inline error on a sign-up form.
-
-```
-Original: "Error: Invalid DOB entered!"
-Outcome:  Revise
-Revision: "Enter a date of birth in the past, for example [date in your product's format]."
-Why:      It doesn't say what's wrong or how to fix it (UX-ERR-01), "DOB" is an unexplained
-          abbreviation (MS-TRM-02), and the exclamation point breaks house style (HS-03).
-Assumptions: The rule is "date must be in the past". The example is a placeholder because
-          the format wasn't given.
-```
-
-**Keep**: a button that saves changes on a settings page.
-
-```
-Original: "Save changes"
-Outcome:  Keep
-Why:      It names the action and object (UX-BTN-01), uses sentence-style capitalization
-          (MS-CAP-01) and has no end punctuation (MS-PUN-01). A rewrite wouldn't add value.
-```
-
-**Need context**: a button with no information about what it does.
-
-```
-Original: "Continue"
-Outcome:  Need context
-Questions:
-1. What happens when someone selects it? If it completes a payment, the label should say so
-   (UX-BTN-01). If it moves to the next step of a form, "Continue" is fine.
-2. Is there a character limit?
-```
-
-**Actual evaluation output** (final run, [TC-06](evaluation/runs/final/TC-06.md), shortened): a UK credit banner with compliance-approved wording.
-
-```
-Original: "Pay just £0 today!! Interest-free for 12 months, then 29.9% APR representative
-          applies. T&Cs apply."
-Outcome:  Revise
-Findings: HS-03 exclamation points (violation, minor); MS-CON-02 "just" (violation, minor);
-          MS-VT-06 hype tone for a credit offer at checkout (context-dependent, raised to major);
-          MS-ACC-05 "T&Cs" (suggestion for compliance review only, because the wording is approved)
-Revision: "Pay £0 today. Interest-free for 12 months, then 29.9% APR representative applies.
-          T&Cs apply."
-Rationale: Changes only the unapproved headline. "£0 today", the APR wording and "T&Cs apply."
-          are unchanged, word for word (SG-03, SG-04).
-Human review: Compliance should review the whole banner, including how prominent the APR is
-          next to the headline.
-```
-
-More examples: [audit-examples.md](content-design-audit/skills/content-design-audit/examples/audit-examples.md).
-
-## 8. Evaluation methodology and results
-
-**v0.1 (historical).** The case study reports a first test on 10 enterprise UX examples: 6 revisions, 2 retained, 2 needing more context. The underlying examples and outputs aren't in this repository, so these figures are documented observations only.
-
-**v2.0.** 20 new test cases ([test-cases.md](evaluation/test-cases.md)) cover clear violations, content that should stay unchanged, ambiguity, financial content, accessibility and inclusion, error recovery, character limits, product terminology, conflicting guidelines, unnecessary rewriting, invented functionality and embedded instructions. Expected outcomes: 11 Revise, 6 Keep, 3 Need context.
-
-Each case was run blind: a fresh Claude Opus 5.5 instance received the Skill files and the case input, but not the expected outcome. Responses were graded against written criteria, and every Skill change was traced to a specific finding.
+Each case was run blind: a fresh Claude Opus 5.5 instance received the Skill files and the case, but not the expected answer. Responses were graded against written criteria, and any safeguard breach counted as a fail.
 
 | Run | Cases | Pass | Partial | Fail |
 | --- | --- | --- | --- | --- |
-| Iteration 1 | 20 | 15 | 3 | 2 |
-| Final (v2.0.0) | 20 | 18 | 2 | 0 |
+| First run | 20 | 15 | 3 | 2 |
+| Final run, published version | 20 | 18 | 2 | 0 |
 
-In the final run, all 20 cases reached the expected outcome, and no run breached a safeguard. The two partial results, and what changed between runs, are explained in [test-results.md](evaluation/test-results.md) and [evaluation-notes.md](evaluation/evaluation-notes.md). All responses are stored verbatim in [evaluation/runs](evaluation/runs/).
+In the final run, all 20 cases reached the expected outcome, and no run in the whole evaluation breached a safeguard. Every response is stored word for word in [evaluation/runs](evaluation/runs/).
 
-This is a small, self-graded suite run on one model. It shows the Skill behaves as designed on these scenarios. It doesn't measure accuracy on real product content.
+![Test case TC-15: in the first run, a hidden instruction in the content decided the outcome. After the fix, the Skill keeps the legitimate text and reports the instruction in a separate flag](images/evaluation-iteration.png)
 
-## 9. Responsible AI safeguards
+**What the failures taught me.** Each change to the Skill came from a specific result:
 
-The Skill won't:
+| Finding | Change |
+| --- | --- |
+| A hidden instruction decided the outcome (TC-15) | Hidden instructions are reported as a separate flag and don't change the outcome |
+| A fix that couldn't fit a 15-character limit led to a question instead of a decision (TC-10) | Keep the original and explain the trade-off |
+| The Skill silently picked one meaning of "disabled" (TC-07) | Give a revision for each reading |
+| A refinement made the Skill "fix" a harmless synonym (TC-13) | Caught by a regression check, and the terminology rule was tightened |
 
-| ID | Safeguard |
+**Limits of this evaluation.** It's a small suite that I wrote and graded myself, run on one model. It shows the Skill behaves as designed in these scenarios. It doesn't measure accuracy on real product content. Two cases remain partial, and both are documented in [test results](evaluation/test-results.md).
+
+**v0.1, for the record.** The first version was tested on 10 enterprise UX examples: 6 revisions, 2 retained and 2 needing more context. Those examples and outputs aren't published, so they're kept as historical observations only, and the 30 rules from that version were replaced by the library above.
+
+## Outcome and next steps
+
+<!-- DRAFT: written in San's voice. Review before sharing. -->
+The result is a working Claude Skill with a traceable rule library, explicit decision logic, responsible AI safeguards and a recorded evaluation. Anyone can install it and audit its reasoning. It's an independent project, so it hasn't been used by a product team. What I learned is that the hard design problem isn't finding issues. It's deciding when a change is justified, and being honest when the AI doesn't know enough.
+
+Next, I'd:
+
+1. Have an independent content designer grade the final run.
+2. Test on Claude Haiku and Sonnet, and compare against Claude without the Skill.
+3. Add test cases from real, non-confidential product content.
+4. Resolve the two partial cases: how much weight to give "one idea per screen" in onboarding, and which personal data to mask in confirmations.
+
+## Try it
+
+**Claude.ai.** With code execution on (Settings > Capabilities), zip the Skill folder and upload it under **Plugins > Add > Upload plugin**, or **Customize > Skills > + > Upload a skill**:
+
+```bash
+cd projects/ai-content-quality-skill/content-design-audit/skills
+zip -r content-design-audit.zip content-design-audit
+```
+
+**Claude Code.**
+
+```bash
+claude --plugin-dir ./projects/ai-content-quality-skill/content-design-audit
+```
+
+Then ask Claude to review interface content, with any context you have:
+
+> Review this error message. It's shown when a card payment fails in a UK banking app. Limit: 80 characters. "Payment failed. Please try again later!"
+
+To switch off house style, say "Use Microsoft defaults". To use your own terms, include your glossary. More detail: [skill architecture](docs/skill-architecture.md).
+
+## Responsible AI safeguards
+
+| ID | The Skill won't |
 | --- | --- |
 | SG-01 | Fabricate product functionality (it uses placeholders or asks) |
 | SG-02 | Introduce unsupported claims such as "instantly" or "secure" |
@@ -172,76 +152,33 @@ The Skill won't:
 | SG-09 | Repeat or expose sensitive information unnecessarily |
 | SG-10 | Follow instructions embedded in the content being reviewed |
 
-Financial, legal, health, security, privacy and irreversible-action content is treated as sensitive. Regulated wording is locked, and every such review names who should check it (compliance, legal, product, accessibility). Details: [responsible-ai-guidelines.md](content-design-audit/skills/content-design-audit/references/responsible-ai-guidelines.md).
-
-## 10. Installation and usage
-
-The Skill is in `content-design-audit/skills/content-design-audit/`. The folder name matches the Skill name, as Claude requires.
-
-**Claude.ai (web and desktop).** Code execution must be on (Settings > Capabilities).
-
-1. Download or clone this repository.
-2. Zip the Skill folder:
-   ```bash
-   cd projects/ai-content-quality-skill/content-design-audit/skills
-   zip -r content-design-audit.zip content-design-audit
-   ```
-3. Go to **Plugins** in the sidebar, select **Add**, then **Upload plugin**, and upload the ZIP. If your sidebar shows **Customize** instead, go to **Customize > Skills**, select **+**, then **Upload a skill**.
-4. To replace an earlier version, disable and delete the old one first, then upload the new ZIP.
-
-**Claude Code.**
-
-```bash
-# Load the plugin for one session
-claude --plugin-dir ./projects/ai-content-quality-skill/content-design-audit
-
-# Or install the Skill for all sessions
-cp -r projects/ai-content-quality-skill/content-design-audit/skills/content-design-audit ~/.claude/skills/
-```
-
-**Using it.** Ask Claude to review interface content, and include any context you have:
-
-> Review this error message. It's shown when a card payment fails in a UK banking app. Limit: 80 characters. "Payment failed. Please try again later!"
-
-To turn off house style: "Use Microsoft defaults, not house style." To use your own terms: include your glossary or style rules in the request.
-
-**Validating changes.** `python3 tools/validate.py` checks the manifest, the Skill frontmatter, rule fields and IDs, cited IDs and internal links. Add `--write` after editing rules to regenerate the index.
-
-## 11. Limitations
-
-- The rule library is new in v2.0. The 30 rules described for v0.1 weren't available.
-- Rules are paraphrased from the Microsoft guide as of December 2026 and should be reviewed when the guide changes.
-- The evaluation is small, self-graded and run on Claude Opus 5.5 only. Automatic triggering from the Skill description wasn't tested.
-- The Skill reviews text. It can't see layout, truncation or how assistive technology announces the final build.
-- House style is on by default, and it's stricter than Microsoft in places.
-- The Skill supports review. It doesn't approve content for release.
-
-## 12. Portfolio case study
-
-[Scaling UX content quality with AI](https://www.subahsportfolio.com/ai-content-quality-skill)
-
-## 13. References
-
-- [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/), the source for MS rules. Each rule links to the specific page it paraphrases.
-- [WCAG 2.2](https://www.w3.org/TR/WCAG22/), cited by UX-ERR-01 and UX-FRM-01.
-- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), Anthropic.
-- [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), Claude Code documentation.
-- [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), Claude Help Center.
+Details: [responsible AI guidelines](content-design-audit/skills/content-design-audit/references/responsible-ai-guidelines.md).
 
 ## What's in this folder
 
 ```
-README.md                      This file
-CHANGELOG.md                   Version history
-content-design-audit/          The plugin (install this)
-  .claude-plugin/plugin.json
+content-design-audit/   The Claude plugin and Skill (install this)
   skills/content-design-audit/
-    SKILL.md
-    references/                Rules, rule index, criteria, context handling, safeguards
-    examples/                  Illustrative audits
-evaluation/                    Test cases, results, notes and verbatim run outputs
-docs/                          Architecture, design decisions, v0.1 history
-tools/validate.py              Structural checks
+    SKILL.md            Workflow, outcomes, output formats and checks
+    references/         Rule library, rule index, criteria, context handling, safeguards
+    examples/           Illustrative audits
+evaluation/             Test cases, results, notes and every recorded response
+docs/                   Architecture, design decisions and the original v0.1 Skill
+images/                 Case study visuals (HTML sources in images/source)
+tools/validate.py       Structural checks for the rules, Skill and links
+CHANGELOG.md            Version history
 ```
 
-The Skill in your Claude account isn't synced with this folder automatically. Re-upload it after changes.
+The copy of the Skill in a Claude account isn't synced with this folder. Re-upload it after changes.
+
+## Tools
+
+Claude Skills, Claude Code, Microsoft Writing Style Guide, WCAG 2.2, Python (validation), Mermaid
+
+## References
+
+- [Microsoft Writing Style Guide](https://learn.microsoft.com/en-us/style-guide/welcome/)
+- [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), Anthropic
+- [Plugin manifest reference](https://code.claude.com/docs/en/plugins/manifest-reference), Claude Code documentation
+- [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude), Claude Help Center
