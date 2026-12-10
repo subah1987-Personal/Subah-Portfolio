@@ -47,7 +47,7 @@ The evaluation tested this directly: 6 of the 20 cases expect Keep, including a 
 
 ## 5. Handle ambiguity by asking, not guessing
 
-The original Skill's main failure was recommendations that assumed product behavior. The v2.0 Skill treats missing context in three ways:
+The original Skill's main reported failure was recommendations that assumed product behavior (from the v0.1 test, which isn't recorded in this repository). The v2.0 Skill treats missing context in three ways:
 
 1. **Infer only what the text makes obvious**, such as a button being a button.
 2. **Assume, and say so**, when the assumption is low-risk.
