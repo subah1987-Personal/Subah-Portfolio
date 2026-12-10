@@ -1,4 +1,13 @@
 {
   "name": "content-design-audit",
-  "description": "This plus helps anyone write content for products without explicit content design knowledge"
+  "displayName": "Content design audit",
+  "version": "2.0.0",
+  "description": "Reviews UX and product interface content against a traceable rule library based on the Microsoft Writing Style Guide, and decides whether to revise, keep or ask for context.",
+  "author": {
+    "name": "Subah Shekar",
+    "url": "https://www.subahsportfolio.com"
+  },
+  "homepage": "https://www.subahsportfolio.com/ai-content-quality-skill",
+  "repository": "https://github.com/subah1987-Personal/Subah-Portfolio",
+  "keywords": ["content-design", "ux-writing", "content-quality", "style-guide", "accessibility", "responsible-ai"]
 }

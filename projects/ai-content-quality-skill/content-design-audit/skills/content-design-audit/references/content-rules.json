@@ -1,0 +1,2363 @@
+{
+  "schema_version": "2.0",
+  "library_version": "2.0.0",
+  "description": "Content rules for the content-design-audit Skill. Rules are paraphrased from their sources and attributed. Exceptions combine source guidance with project judgment. This library was rebuilt in v2.0 and is not the original set of 30 rules described in the v0.1 case study, which was not available.",
+  "fields": {
+    "origin": {
+      "microsoft": "Paraphrased from the Microsoft Writing Style Guide",
+      "house-style": "The project author's own house style, carried over from the original Skill (v0.1). Stricter than Microsoft in places",
+      "ux-practice": "UX content practice defined for this project. Not from Microsoft"
+    },
+    "strength": {
+      "guideline": "A documented rule. Breaking it is a clear violation unless an exception applies",
+      "context-dependent": "Depends on audience, product or moment. Present as a recommendation and state the assumption",
+      "preference": "Optional stylistic improvement. Never the sole reason to recommend a revision"
+    },
+    "default_severity": {
+      "critical": "Could cause harm, data or money loss, legal or safety misunderstanding, or blocks the task or excludes users",
+      "major": "Impedes understanding or task completion, or is a clear violation in prominent UI",
+      "minor": "Polish, consistency or style"
+    },
+    "applies_to": [
+      "button",
+      "cta",
+      "error",
+      "success",
+      "form",
+      "empty-state",
+      "notification",
+      "onboarding",
+      "tooltip",
+      "dialog",
+      "conversational",
+      "heading",
+      "body"
+    ]
+  },
+  "precedence": [
+    "Responsible AI safeguards and legal, regulatory or financial text (never overridden by a style rule)",
+    "The user's product style guide, terminology and constraints",
+    "House style (HS), unless the user turns it off",
+    "Microsoft-derived rules (MS)",
+    "UX content practice (UX)"
+  ],
+  "rules": [
+    {
+      "id": "MS-CLR-01",
+      "name": "Use simple words",
+      "category": "clarity",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Prefer short, familiar words with precise meanings over longer or more formal alternatives.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags words with a common, shorter equivalent, such as 'utilize' for 'use' or 'inform' for 'tell'.",
+        "Flags vague verbs (be, have, make, do) when a precise verb is available."
+      ],
+      "exceptions": [
+        "A longer word is the product's established term.",
+        "The simpler word would change the meaning."
+      ],
+      "examples": {
+        "positive": "Use your phone to confirm.",
+        "negative": "Utilize your mobile device to perform confirmation."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use simple words, concise sentences",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+        }
+      ]
+    },
+    {
+      "id": "MS-CLR-02",
+      "name": "Choose words with one clear meaning",
+      "category": "clarity",
+      "origin": "microsoft",
+      "strength": "context-dependent",
+      "default_severity": "minor",
+      "description": "Prefer words that can be read only one way, and take care with words that can be a noun or a verb (file, post, record, report).",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags words that a reader could interpret in more than one way in this context, such as 'since' meaning 'because'.",
+        "Flags noun/verb ambiguity that the surrounding words don't resolve."
+      ],
+      "exceptions": [
+        "Context, such as an adjacent label or icon, already removes the ambiguity."
+      ],
+      "examples": {
+        "positive": "Because you created the table, you can change it.",
+        "negative": "Since you created the table, you can change it."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use simple words, concise sentences",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+        }
+      ]
+    },
+    {
+      "id": "MS-CON-01",
+      "name": "Cut words that don't add meaning",
+      "category": "conciseness",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Don't use two or three words when one will do, and remove filler that doesn't help the reader act or understand.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags phrases with a one-word equivalent, such as 'in order to' for 'to'.",
+        "Flags sentences that can lose words without losing meaning, tone or required information."
+      ],
+      "exceptions": [
+        "The extra words carry a condition, scope, legal meaning or warning.",
+        "Shortening would make the text sound abrupt in a sensitive moment (see MS-VT-06)."
+      ],
+      "examples": {
+        "positive": "Select Save to keep your changes.",
+        "negative": "In order to preserve your changes, you will need to select the Save option."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use simple words, concise sentences",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Be brief)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ],
+      "related_rules": [
+        "MS-CON-02"
+      ]
+    },
+    {
+      "id": "MS-CON-02",
+      "name": "Omit unnecessary adverbs",
+      "category": "conciseness",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Leave out adverbs such as quite, very, easily, quickly and effectively unless they change the meaning.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags intensifiers and adverbs that make a claim without adding information.",
+        "Treats unsupported promises ('easily', 'instantly') as a possible unsupported claim as well (see responsible AI safeguards)."
+      ],
+      "exceptions": [
+        "The adverb states a real, verifiable property, such as 'automatically' when the system does act automatically."
+      ],
+      "examples": {
+        "positive": "Export your report.",
+        "negative": "Easily and quickly export your report."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use simple words, concise sentences",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+        }
+      ]
+    },
+    {
+      "id": "MS-CON-03",
+      "name": "Lead with what matters most",
+      "category": "information-hierarchy",
+      "origin": "microsoft",
+      "strength": "context-dependent",
+      "default_severity": "major",
+      "description": "Put the most important information and keywords first so people can scan, and make the next step obvious.",
+      "applies_to": [
+        "error",
+        "success",
+        "notification",
+        "dialog",
+        "onboarding",
+        "empty-state",
+        "body",
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Checks whether the first words tell the reader what happened or what to do.",
+        "Flags messages where the key fact or action is buried after background or explanation."
+      ],
+      "exceptions": [
+        "A warning or condition must come first for safety or compliance reasons, even if it isn't the main action."
+      ],
+      "examples": {
+        "positive": "Your payment didn't go through. Check your card details and try again.",
+        "negative": "We attempted to process the transaction you submitted, however there was a problem and so your payment didn't go through."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Get to the point fast)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Scannable content",
+          "url": "https://learn.microsoft.com/en-us/style-guide/scannable-content/"
+        }
+      ]
+    },
+    {
+      "id": "MS-VT-01",
+      "name": "Use contractions for a conversational tone",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "preference",
+      "default_severity": "minor",
+      "description": "Contractions such as it's, you'll and don't help text sound natural and friendly.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags expanded forms ('do not', 'you will') in casual or neutral UI where the product voice is conversational.",
+        "Flags a mix of contractions and spelled-out forms (can't and cannot) in the same UI.",
+        "Flags ambiguous or awkward contractions such as there'd, it'll and they'd."
+      ],
+      "exceptions": [
+        "Formal, legal, regulatory or contractual content.",
+        "Emphasis on a negative is needed for safety ('Do not unplug').",
+        "The product style guide specifies no contractions."
+      ],
+      "examples": {
+        "positive": "You'll get an email when it's ready.",
+        "negative": "You will get an email when it is ready."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use contractions",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-contractions"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Project friendliness)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ]
+    },
+    {
+      "id": "MS-VT-02",
+      "name": "Use exclamation points sparingly",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Save exclamation points for moments that really call for them.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags exclamation points in errors, warnings and neutral messages.",
+        "Flags more than one exclamation point in a view or flow."
+      ],
+      "exceptions": [
+        "A genuine celebration moment, when the product voice allows it and house style HS-03 isn't active."
+      ],
+      "examples": {
+        "positive": "Your profile is set up.",
+        "negative": "Error! Something went wrong!"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Exclamation points",
+          "url": "https://learn.microsoft.com/en-us/style-guide/punctuation/exclamation-points"
+        }
+      ],
+      "conflicts_with": [
+        "HS-03"
+      ]
+    },
+    {
+      "id": "MS-VT-03",
+      "name": "Limit 'please' to inconvenience or product fault",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Avoid 'please' except when you ask the customer to do something inconvenient, or the product is to blame.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags 'please' in routine instructions, labels and buttons."
+      ],
+      "exceptions": [
+        "The user must redo work or wait because of a product problem (Microsoft's example: 'The network connection was lost. Please reenter your password.')."
+      ],
+      "examples": {
+        "positive": "Enter your email address.",
+        "negative": "Please enter your email address."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: please",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/p/please"
+        }
+      ],
+      "conflicts_with": [
+        "HS-01"
+      ]
+    },
+    {
+      "id": "MS-VT-04",
+      "name": "Apologize only for serious problems the product caused",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use 'sorry' only for serious or very frustrating problems caused by the product, such as lost data or a service failure. Don't apologize for things outside the product.",
+      "applies_to": [
+        "error",
+        "dialog",
+        "notification",
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags apologies for routine validation errors or problems outside the product.",
+        "Flags a missing acknowledgment when the product lost data or blocked the user completely, and the voice allows apologies."
+      ],
+      "exceptions": [
+        "The product style guide forbids apologies (see HS-02)."
+      ],
+      "examples": {
+        "positive": "Sorry, the service isn't available right now.",
+        "negative": "Sorry, that field is required."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: sorry",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/s/sorry"
+        }
+      ],
+      "conflicts_with": [
+        "HS-02"
+      ]
+    },
+    {
+      "id": "MS-VT-05",
+      "name": "Address the reader as 'you'",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Write in second person and keep the focus on the customer, not the company. Use 'we' sparingly.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags third-person references to 'the user' in user-facing text.",
+        "Flags company-focused phrasing ('We have updated our systems') when the message is about the user's task."
+      ],
+      "exceptions": [
+        "First person ('my', 'me') for options the user selects, such as checkbox text (see MS-BOT-03).",
+        "'We' where it avoids awkward passive phrasing, such as 'We'll verify their identities'."
+      ],
+      "examples": {
+        "positive": "You can change this later in Settings.",
+        "negative": "The user can modify this setting at a later time."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Person",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/person"
+        }
+      ]
+    },
+    {
+      "id": "MS-VT-06",
+      "name": "Match tone to the situation",
+      "category": "voice-and-tone",
+      "origin": "microsoft",
+      "strength": "context-dependent",
+      "default_severity": "major",
+      "description": "Keep the voice consistent but adapt the tone: empathetic, brief and straightforward for serious topics such as billing or security; more relaxed for routine tasks.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags playful or casual wording in serious, stressful or financial moments.",
+        "Flags cold or bureaucratic wording where the user is likely frustrated."
+      ],
+      "exceptions": [
+        "The product's documented voice sets a different tone for this moment."
+      ],
+      "examples": {
+        "positive": "We couldn't verify your identity. Check that your name matches your ID, then try again.",
+        "negative": "Whoops! Looks like you're not who you say you are."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Brand voice",
+          "url": "https://learn.microsoft.com/en-us/style-guide/brand-voice-above-all-simple-human"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        }
+      ]
+    },
+    {
+      "id": "MS-GR-01",
+      "name": "Prefer active voice, but don't blame the user",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use active voice most of the time. Passive voice is appropriate when it avoids blaming the customer, especially in errors, warnings and notifications.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags passive voice that hides who must act in instructions.",
+        "Flags active voice that blames the user in an error ('You entered an invalid date')."
+      ],
+      "exceptions": [
+        "Passive voice that avoids blame or awkward phrasing is acceptable and should not be rewritten."
+      ],
+      "examples": {
+        "positive": "That site can't be found. Check the address and try again.",
+        "negative": "You typed the wrong address."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Verbs",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs"
+        }
+      ]
+    },
+    {
+      "id": "MS-GR-02",
+      "name": "Use imperative mood for instructions",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Start instructions and procedure steps with a verb that tells people what to do.",
+      "applies_to": [
+        "button",
+        "cta",
+        "form",
+        "error",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags instructions phrased as suggestions or hypotheticals ('You might want to...', 'It is recommended that you...')."
+      ],
+      "exceptions": [
+        "Optional actions where a softer framing is accurate."
+      ],
+      "examples": {
+        "positive": "Enter the code we sent to your phone.",
+        "negative": "It is recommended that you enter the code that was sent."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Verbs",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Revise weak writing)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ]
+    },
+    {
+      "id": "MS-GR-03",
+      "name": "Prefer present tense",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Present tense is usually easier to read than past or future tense.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags future tense where present tense says the same thing ('This will open a window')."
+      ],
+      "exceptions": [
+        "The event really is in the future or past, such as a scheduled payment or a completed action."
+      ],
+      "examples": {
+        "positive": "Select Preview to open the file.",
+        "negative": "Selecting Preview will open the file."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Verbs",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/verbs"
+        }
+      ]
+    },
+    {
+      "id": "MS-GR-04",
+      "name": "Revise weak openings",
+      "category": "conciseness",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Start statements with a verb where possible, and edit out 'you can', 'there is' and 'there are' when they aren't needed.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags 'There is/are' openings and unnecessary 'You can'."
+      ],
+      "exceptions": [
+        "'You can' communicates that something is optional or permitted."
+      ],
+      "examples": {
+        "positive": "Store files online and share them with coworkers.",
+        "negative": "There are options that you can use to store and share files."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Revise weak writing)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Person",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/person"
+        }
+      ]
+    },
+    {
+      "id": "MS-PUN-01",
+      "name": "No end punctuation in headings, titles and UI labels",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Don't use a period or colon at the end of headings, subheadings, UI titles, UI labels or short list items (three words or fewer).",
+      "applies_to": [
+        "button",
+        "cta",
+        "heading",
+        "dialog",
+        "form",
+        "onboarding",
+        "empty-state"
+      ],
+      "evaluation_criteria": [
+        "Flags a period, colon or exclamation point at the end of a button, heading, title or short label."
+      ],
+      "exceptions": [
+        "Labels that are full sentences, such as checkbox text that forms a complete sentence."
+      ],
+      "examples": {
+        "positive": "Move a tile",
+        "negative": "Move a tile."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Periods",
+          "url": "https://learn.microsoft.com/en-us/style-guide/punctuation/periods"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Use end punctuation in the right places)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ],
+      "related_rules": [
+        "HS-04"
+      ]
+    },
+    {
+      "id": "MS-PUN-02",
+      "name": "End sentences with a period",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "End every sentence with a period, even short ones, in messages, helper text and body copy.",
+      "applies_to": [
+        "error",
+        "success",
+        "notification",
+        "tooltip",
+        "form",
+        "empty-state",
+        "dialog",
+        "onboarding",
+        "body",
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags full sentences in body text, helper text or messages without end punctuation."
+      ],
+      "exceptions": [
+        "Labels, headings and buttons (see MS-PUN-01)."
+      ],
+      "examples": {
+        "positive": "Your changes are saved.",
+        "negative": "Your changes are saved"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Periods",
+          "url": "https://learn.microsoft.com/en-us/style-guide/punctuation/periods"
+        }
+      ]
+    },
+    {
+      "id": "MS-PUN-03",
+      "name": "Use the serial comma",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "In a list of three or more items, put a comma before the conjunction.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags lists of three or more items without a comma before 'and' or 'or'."
+      ],
+      "exceptions": [
+        "The product style guide doesn't use the serial comma."
+      ],
+      "examples": {
+        "positive": "Android, iOS, and Windows",
+        "negative": "Android, iOS and Windows"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Remember the last comma)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Commas",
+          "url": "https://learn.microsoft.com/en-us/style-guide/punctuation/commas"
+        }
+      ]
+    },
+    {
+      "id": "MS-PUN-04",
+      "name": "Space and dash correctly",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use one space after periods, question marks and colons, and no spaces around em dashes.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags double spaces after sentence punctuation and spaces around em dashes."
+      ],
+      "exceptions": [
+        "The product style guide uses spaced dashes."
+      ],
+      "examples": {
+        "positive": "Use pipelines—logical groups of activities—to consolidate work.",
+        "negative": "Use pipelines — logical groups of activities — to consolidate work."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (Don't be spacey)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ]
+    },
+    {
+      "id": "MS-CAP-01",
+      "name": "Use sentence-style capitalization",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Capitalize only the first word and proper nouns in headings, titles, buttons and UI labels. Don't use title case.",
+      "applies_to": [
+        "button",
+        "cta",
+        "heading",
+        "dialog",
+        "form",
+        "notification",
+        "onboarding",
+        "empty-state",
+        "tooltip"
+      ],
+      "evaluation_criteria": [
+        "Flags title case in UI labels, buttons and headings.",
+        "Flags capitalized common nouns that aren't product or feature names."
+      ],
+      "exceptions": [
+        "Product, brand and feature names, and other proper nouns.",
+        "The product style guide uses title case."
+      ],
+      "examples": {
+        "positive": "Find a Microsoft partner",
+        "negative": "Find A Microsoft Partner"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Capitalization",
+          "url": "https://learn.microsoft.com/en-us/style-guide/capitalization"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Top 10 tips (When in doubt, don't capitalize)",
+          "url": "https://learn.microsoft.com/en-us/style-guide/top-10-tips-style-voice"
+        }
+      ]
+    },
+    {
+      "id": "MS-CAP-02",
+      "name": "Don't use all caps for emphasis",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Don't use all uppercase letters for emphasis.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags words or phrases written in all caps for emphasis."
+      ],
+      "exceptions": [
+        "Acronyms and established product names.",
+        "Visual styling applied with CSS, which isn't part of the text string."
+      ],
+      "examples": {
+        "positive": "Don't share this code with anyone.",
+        "negative": "Do NOT share this code with ANYONE."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Capitalization",
+          "url": "https://learn.microsoft.com/en-us/style-guide/capitalization"
+        }
+      ]
+    },
+    {
+      "id": "MS-TRM-01",
+      "name": "Use one term for one concept",
+      "category": "terminology",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Use the same word for the same thing everywhere, and don't use the same word for different things.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags synonyms for the same object or action within a message or flow (account/profile, remove/delete).",
+        "Checks the content against any product terminology the user supplied."
+      ],
+      "exceptions": [
+        "The terms really do refer to different things in the product."
+      ],
+      "examples": {
+        "positive": "Delete file? This permanently deletes the file. [Delete]",
+        "negative": "Remove file? This permanently erases the document. [Delete]"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Use simple words, concise sentences",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/use-simple-words-concise-sentences"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Global communications: writing tips",
+          "url": "https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips"
+        }
+      ]
+    },
+    {
+      "id": "MS-TRM-02",
+      "name": "Avoid jargon and unfamiliar acronyms",
+      "category": "terminology",
+      "origin": "microsoft",
+      "strength": "context-dependent",
+      "default_severity": "major",
+      "description": "Don't use jargon or unexplained acronyms when a familiar term works or only some readers know the term. Avoid business and marketing jargon such as 'leverage'.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags technical, internal or business jargon in content for a general audience.",
+        "Flags acronyms the audience may not know, unless spelled out."
+      ],
+      "exceptions": [
+        "The audience is technical and the term is standard for them.",
+        "The term is the product's established, user-facing name."
+      ],
+      "examples": {
+        "positive": "Your bank didn't approve this payment.",
+        "negative": "Transaction declined: issuer response code 05."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Avoid jargon",
+          "url": "https://learn.microsoft.com/en-us/style-guide/word-choice/avoid-jargon"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Acronyms",
+          "url": "https://learn.microsoft.com/en-us/style-guide/acronyms"
+        }
+      ]
+    },
+    {
+      "id": "MS-TRM-03",
+      "name": "Use preferred terms from the Microsoft word list",
+      "category": "terminology",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use the A-Z word list's preferred terms. Examples: 'sign in' not 'log in'; 'run' not 'execute'; 'OK' not 'okay'; 'not valid' rather than 'illegal'; 'stop responding' rather than 'hang' or 'fail' for software.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags terms the word list advises against, and names the specific word-list entry."
+      ],
+      "exceptions": [
+        "The term matches the product's actual UI and you're describing that UI.",
+        "The user's product terminology list specifies a different term (product terminology takes precedence).",
+        "Technical audiences, where the word list allows it (for example 'fail' for an error condition)."
+      ],
+      "examples": {
+        "positive": "Sign in to continue.",
+        "negative": "Login to continue."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: sign in, sign out",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/s/sign-in-sign-out"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: execute",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/e/execute"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: OK, okay",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/o/ok-okay"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: illegal",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/i/illegal"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: fail",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/f/fail"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-01",
+      "name": "Use input-neutral verbs",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use verbs such as 'select' that work for mouse, keyboard, touch and voice, instead of 'click', 'tap' or 'swipe'.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "form",
+        "onboarding",
+        "tooltip",
+        "empty-state",
+        "dialog",
+        "body",
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags device-specific verbs in instructions."
+      ],
+      "exceptions": [
+        "Content that describes one input method specifically, such as mouse-only or touch-only instructions."
+      ],
+      "examples": {
+        "positive": "Select Save.",
+        "negative": "Click Save."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: click",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/c/click"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for all abilities",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-02",
+      "name": "Don't rely on location or direction alone",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Don't use directional words (left, right, above, below) as the only way to identify something.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags references such as 'the button on the right' or 'the field above' with no name."
+      ],
+      "exceptions": [
+        "The direction is paired with the element's name."
+      ],
+      "examples": {
+        "positive": "Select Save on the toolbar.",
+        "negative": "Select the button on the right."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for all abilities",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-03",
+      "name": "Don't rely on color alone",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Don't use color as the only way to convey meaning in text, such as 'fields in red'.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags text that identifies items or status only by color."
+      ],
+      "exceptions": [
+        "Color is mentioned alongside a name, icon or text label."
+      ],
+      "examples": {
+        "positive": "Fix the 2 fields marked 'Required'.",
+        "negative": "Fix the fields highlighted in red."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Colors and patterns in text and graphics",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/colors-patterns-text-graphics-design"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-04",
+      "name": "Write descriptive link text",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Link text should make sense on its own, without the surrounding text. Avoid 'click here' and 'learn more' when it's ambiguous.",
+      "applies_to": [
+        "cta",
+        "error",
+        "tooltip",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "body",
+        "conversational",
+        "form"
+      ],
+      "evaluation_criteria": [
+        "Flags generic link text such as 'here', 'click here' or 'this link'.",
+        "Flags repeated 'Learn more' links on one screen that go to different places."
+      ],
+      "exceptions": [
+        "A single 'Learn more' with an accessible name that describes the destination (note: this needs confirmation from the designer)."
+      ],
+      "examples": {
+        "positive": "Read the refund policy",
+        "negative": "Click here to read it"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for all abilities",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-05",
+      "name": "Spell out symbols that screen readers may skip",
+      "category": "accessibility",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Spell out words like 'and', 'plus' and 'about' instead of using symbols such as &, + and ~.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags symbols used in place of words in sentences or labels."
+      ],
+      "exceptions": [
+        "Symbols that are part of a product name, code, keyboard shortcut or a tight character limit the user confirmed."
+      ],
+      "examples": {
+        "positive": "Terms and conditions",
+        "negative": "Terms & conditions"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for all abilities",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Special characters",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/term-collections/special-characters"
+        }
+      ]
+    },
+    {
+      "id": "MS-ACC-06",
+      "name": "Use people-first disability language",
+      "category": "inclusive-language",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Refer to the person first and mention a disability only when relevant. Avoid language that implies pity, such as 'suffers from' or 'stricken with'.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags pity-based or defining language about disability."
+      ],
+      "exceptions": [
+        "A specific audience has said it prefers identity-first language."
+      ],
+      "examples": {
+        "positive": "Customers who are blind or have low vision",
+        "negative": "Customers suffering from blindness"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for all abilities",
+          "url": "https://learn.microsoft.com/en-us/style-guide/accessibility/writing-all-abilities"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Bias-free communication",
+          "url": "https://learn.microsoft.com/en-us/style-guide/bias-free-communication"
+        }
+      ]
+    },
+    {
+      "id": "MS-INC-01",
+      "name": "Use gender-neutral language",
+      "category": "inclusive-language",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Don't use he or she for generic references. Use 'you', plural nouns, the role, or singular 'they'. Prefer gender-neutral terms (chair, staff, workforce).",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags gendered generic pronouns and gendered role nouns."
+      ],
+      "exceptions": [
+        "References to a specific, real person, using the pronouns they use."
+      ],
+      "examples": {
+        "positive": "Ask your admin to give you access. They can change your role.",
+        "negative": "Ask your admin to give you access. He can change your role."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Bias-free communication",
+          "url": "https://learn.microsoft.com/en-us/style-guide/bias-free-communication"
+        }
+      ]
+    },
+    {
+      "id": "MS-INC-02",
+      "name": "Avoid biased, violent and culturally loaded terms",
+      "category": "inclusive-language",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Avoid terms with unconscious racial bias or militaristic, political or historical connotations, and slang that could be cultural appropriation.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags terms such as 'master/slave' (use 'master/subordinate' or a product-specific term), 'hang' (use 'stop responding'), 'whitelist' (consider alternatives such as 'allowed' or 'safe senders') and slang such as 'spirit animal'."
+      ],
+      "exceptions": [
+        "A literal technical identifier that the content can't change; flag for engineering instead."
+      ],
+      "examples": {
+        "positive": "Safe senders list",
+        "negative": "Whitelisted senders"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Bias-free communication",
+          "url": "https://learn.microsoft.com/en-us/style-guide/bias-free-communication"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: A-Z word list: whitelist",
+          "url": "https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/w/whitelist"
+        }
+      ]
+    },
+    {
+      "id": "MS-GLB-01",
+      "name": "Avoid idioms and culture-specific references",
+      "category": "clarity",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Idioms, colloquial expressions and cultural references confuse non-native readers and are hard to translate.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags idioms, sports metaphors and slang."
+      ],
+      "exceptions": [
+        "The product is for one locale and the voice explicitly uses colloquial language (confirm first)."
+      ],
+      "examples": {
+        "positive": "You're all set.",
+        "negative": "You hit it out of the park!"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Global communications: writing tips",
+          "url": "https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips"
+        }
+      ]
+    },
+    {
+      "id": "MS-GLB-02",
+      "name": "Keep the words that make meaning clear",
+      "category": "clarity",
+      "origin": "microsoft",
+      "strength": "context-dependent",
+      "default_severity": "minor",
+      "description": "Articles, 'that', 'who' and a verb in short labels help readers and translation. For example, 'Access is denied' rather than 'Access denied' when clarity needs it.",
+      "applies_to": [
+        "error",
+        "notification",
+        "dialog",
+        "form",
+        "tooltip",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags telegraphic fragments that are hard to parse or translate."
+      ],
+      "exceptions": [
+        "Buttons and labels under a tight character limit, where the fragment is clear in context (this conflicts with MS-CON-01; explain the trade-off)."
+      ],
+      "examples": {
+        "positive": "The file is too large to upload.",
+        "negative": "File too large upload failed."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Global communications: writing tips",
+          "url": "https://learn.microsoft.com/en-us/style-guide/global-communications/writing-tips"
+        }
+      ],
+      "conflicts_with": [
+        "MS-CON-01"
+      ]
+    },
+    {
+      "id": "MS-NUM-01",
+      "name": "Write numbers consistently",
+      "category": "grammar",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Use numerals for 10 or greater and spell out zero through nine in body text. Numerals are fine in UI and tight spaces. Reproduce numbers exactly as they appear in the UI, and don't start a sentence with a numeral.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags inconsistent number styles in the same message.",
+        "Flags sentences that start with a numeral."
+      ],
+      "exceptions": [
+        "UI, tables and constrained space, where numerals are acceptable.",
+        "Financial amounts, rates, dates and legal figures: never change the value (see responsible AI safeguards)."
+      ],
+      "examples": {
+        "positive": "You have 3 new messages.",
+        "negative": "You have three new messages and 12 alerts, 2 of them urgent."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Numbers",
+          "url": "https://learn.microsoft.com/en-us/style-guide/numbers"
+        }
+      ]
+    },
+    {
+      "id": "MS-BOT-01",
+      "name": "Be clear that it's a bot and what it can do",
+      "category": "conversational",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Make sure people know they're talking to a bot, and explain what it can and can't do. Don't imply an open-ended 'ask me anything' role.",
+      "applies_to": [
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags bot greetings that imply a human or an unlimited scope."
+      ],
+      "exceptions": [
+        "The conversation has already disclosed this earlier in the same session."
+      ],
+      "examples": {
+        "positive": "Hi, I'm the virtual billing assistant. I can help with invoices and payment methods.",
+        "negative": "Hi, I'm Alex! Ask me anything."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        }
+      ]
+    },
+    {
+      "id": "MS-BOT-02",
+      "name": "Give a way forward when the bot can't help",
+      "category": "conversational",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "When the bot doesn't know the answer, point the person in the right direction and tell them how to reach a human.",
+      "applies_to": [
+        "conversational",
+        "error"
+      ],
+      "evaluation_criteria": [
+        "Flags dead-end responses with no next step or escalation path."
+      ],
+      "exceptions": [
+        "The product has no human support; then the next step must still be real (don't invent a support channel)."
+      ],
+      "examples": {
+        "positive": "I can't help with tax questions. You can chat with an agent from Help > Contact us.",
+        "negative": "I don't understand."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        }
+      ]
+    },
+    {
+      "id": "MS-BOT-03",
+      "name": "Use 'I' for the bot and the user's voice on their choices",
+      "category": "conversational",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "The bot uses I, me and my for itself. Options the user selects (buttons, quick replies) use the user's own first person.",
+      "applies_to": [
+        "conversational",
+        "button"
+      ],
+      "evaluation_criteria": [
+        "Flags quick replies phrased in the bot's voice ('Show you more') instead of the user's ('Show me more')."
+      ],
+      "exceptions": [
+        "The product voice doesn't use a bot persona."
+      ],
+      "examples": {
+        "positive": "Quick replies: [Track my order] [Talk to someone]",
+        "negative": "Quick replies: [Track your order] [Connect you to an agent]"
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Person",
+          "url": "https://learn.microsoft.com/en-us/style-guide/grammar/person"
+        }
+      ]
+    },
+    {
+      "id": "MS-BOT-04",
+      "name": "Make responses specific to the context",
+      "category": "conversational",
+      "origin": "microsoft",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Name the specific thing the person asked about instead of using vague references.",
+      "applies_to": [
+        "conversational",
+        "notification",
+        "success"
+      ],
+      "evaluation_criteria": [
+        "Flags vague references ('Here's how to do that') where naming the task would help."
+      ],
+      "exceptions": [
+        "Very short follow-up turns where the subject is obvious."
+      ],
+      "examples": {
+        "positive": "Here's how to change your privacy settings.",
+        "negative": "Here's how you do that."
+      },
+      "sources": [
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        }
+      ]
+    },
+    {
+      "id": "HS-01",
+      "name": "Don't use 'please'",
+      "category": "voice-and-tone",
+      "origin": "house-style",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "House style is stricter than Microsoft: don't use 'please' in product content.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags any use of 'please'."
+      ],
+      "exceptions": [
+        "Disabled when the user says their product follows Microsoft defaults, or their own style guide allows 'please'.",
+        "Quoted legal text that can't be changed."
+      ],
+      "examples": {
+        "positive": "Enter your password again.",
+        "negative": "Please enter your password again."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "House style from the original content-design-audit Skill (v0.1). Preserved in the repository at docs/history/original-skill-v0.1.md",
+          "url": null
+        }
+      ],
+      "conflicts_with": [
+        "MS-VT-03"
+      ]
+    },
+    {
+      "id": "HS-02",
+      "name": "Don't use 'sorry', 'oops' or similar",
+      "category": "voice-and-tone",
+      "origin": "house-style",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "House style is stricter than Microsoft: avoid apologies and interjections such as sorry, oops, whoops and uh-oh. Acknowledge the problem plainly and help the user recover.",
+      "applies_to": [
+        "error",
+        "dialog",
+        "notification",
+        "conversational",
+        "empty-state"
+      ],
+      "evaluation_criteria": [
+        "Flags 'sorry', 'oops', 'whoops', 'uh-oh' and similar."
+      ],
+      "exceptions": [
+        "Disabled when the user's style guide allows apologies. Microsoft permits 'sorry' for serious product failures (MS-VT-04); mention this when the failure is serious."
+      ],
+      "examples": {
+        "positive": "We couldn't save your changes. Try again in a few minutes.",
+        "negative": "Oops! Sorry, we couldn't save your changes."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "House style from the original content-design-audit Skill (v0.1). Preserved in the repository at docs/history/original-skill-v0.1.md",
+          "url": null
+        }
+      ],
+      "conflicts_with": [
+        "MS-VT-04"
+      ]
+    },
+    {
+      "id": "HS-03",
+      "name": "Don't use exclamation points",
+      "category": "voice-and-tone",
+      "origin": "house-style",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "House style is stricter than Microsoft: don't use exclamation points, including in headings.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Flags any exclamation point."
+      ],
+      "exceptions": [
+        "Disabled when the user's style guide allows them."
+      ],
+      "examples": {
+        "positive": "Your account is ready",
+        "negative": "Your account is ready!"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "House style from the original content-design-audit Skill (v0.1). Preserved in the repository at docs/history/original-skill-v0.1.md",
+          "url": null
+        }
+      ],
+      "conflicts_with": [
+        "MS-VT-02"
+      ]
+    },
+    {
+      "id": "HS-04",
+      "name": "Headings take no end punctuation",
+      "category": "grammar",
+      "origin": "house-style",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Headings don't use end punctuation unless the heading has two sentences. Even then, don't use an exclamation point.",
+      "applies_to": [
+        "heading",
+        "dialog",
+        "empty-state",
+        "onboarding"
+      ],
+      "evaluation_criteria": [
+        "Flags end punctuation in single-sentence headings."
+      ],
+      "exceptions": [
+        "Two-sentence headings may use periods.",
+        "Headings that are questions may end with a question mark."
+      ],
+      "examples": {
+        "positive": "Set up your workspace",
+        "negative": "Set up your workspace."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "House style from the original content-design-audit Skill (v0.1). Preserved in the repository at docs/history/original-skill-v0.1.md",
+          "url": null
+        }
+      ],
+      "related_rules": [
+        "MS-PUN-01"
+      ]
+    },
+    {
+      "id": "HS-05",
+      "name": "Be direct, clear and contextual",
+      "category": "voice-and-tone",
+      "origin": "house-style",
+      "strength": "preference",
+      "default_severity": "minor",
+      "description": "The house voice is direct, clear and contextual. This principle guides rewrites; it isn't a standalone reason to change content that already works.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Used to choose between valid alternatives when a revision is already justified by another rule."
+      ],
+      "exceptions": [
+        "Never cite HS-05 alone as the reason for a revision."
+      ],
+      "examples": {
+        "positive": "Choose a plan to continue.",
+        "negative": "Why not take a moment to explore our wonderful range of plans?"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "House style from the original content-design-audit Skill (v0.1). Preserved in the repository at docs/history/original-skill-v0.1.md",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "UX-ERR-01",
+      "name": "Errors say what happened and how to fix it",
+      "category": "error-recovery",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "An error message explains the problem in plain words and, when the user can act, tells them what to do next.",
+      "applies_to": [
+        "error",
+        "form",
+        "conversational",
+        "notification"
+      ],
+      "evaluation_criteria": [
+        "Checks for a clear statement of what went wrong.",
+        "Checks for a specific recovery step when one exists.",
+        "Flags generic errors ('Something went wrong') when the cause is known."
+      ],
+      "exceptions": [
+        "The cause is unknown or can't be disclosed for security reasons; then say what the user can still do.",
+        "Don't invent a cause or a recovery step that the context doesn't confirm (ask instead)."
+      ],
+      "examples": {
+        "positive": "Enter a date in the past. Your date of birth can't be in the future.",
+        "negative": "Invalid input."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        },
+        {
+          "publisher": "W3C",
+          "title": "WCAG 2.2: 3.3.1 Error Identification",
+          "url": "https://www.w3.org/TR/WCAG22/#error-identification"
+        },
+        {
+          "publisher": "W3C",
+          "title": "WCAG 2.2: 3.3.3 Error Suggestion",
+          "url": "https://www.w3.org/TR/WCAG22/#error-suggestion"
+        }
+      ]
+    },
+    {
+      "id": "UX-ERR-02",
+      "name": "Keep codes and system detail secondary",
+      "category": "error-recovery",
+      "origin": "ux-practice",
+      "strength": "context-dependent",
+      "default_severity": "minor",
+      "description": "Lead with the human explanation. Error codes and technical details can follow for support, but shouldn't be the message.",
+      "applies_to": [
+        "error",
+        "notification",
+        "dialog"
+      ],
+      "evaluation_criteria": [
+        "Flags messages that consist mainly of a code, stack trace or system term."
+      ],
+      "exceptions": [
+        "Technical audiences, such as developers or admins, who need the code first."
+      ],
+      "examples": {
+        "positive": "We couldn't connect to the server. Try again later. (Error 503)",
+        "negative": "Error 503: Service Unavailable"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ],
+      "related_rules": [
+        "MS-TRM-02"
+      ]
+    },
+    {
+      "id": "UX-BTN-01",
+      "name": "Button labels name the action",
+      "category": "actionability",
+      "origin": "ux-practice",
+      "strength": "context-dependent",
+      "default_severity": "major",
+      "description": "A button or call to action says what will happen when it's selected, usually as a verb plus an object. Generic labels such as 'Submit', 'OK' or 'Yes' can be ambiguous.",
+      "applies_to": [
+        "button",
+        "cta",
+        "dialog"
+      ],
+      "evaluation_criteria": [
+        "Checks whether the label predicts the outcome.",
+        "Flags generic labels where the outcome isn't obvious from the surrounding UI."
+      ],
+      "exceptions": [
+        "Generic labels that are standard in the product or platform and clear in context, such as 'OK' to dismiss an information dialog, or 'Next' in a stepper.",
+        "Don't propose a label that names an outcome you can't confirm from the context."
+      ],
+      "examples": {
+        "positive": "Place order",
+        "negative": "Submit"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Describing interactions with UI",
+          "url": "https://learn.microsoft.com/en-us/style-guide/procedures-instructions/describing-interactions-with-ui"
+        }
+      ]
+    },
+    {
+      "id": "UX-DLG-01",
+      "name": "Confirmations name the consequence",
+      "category": "error-recovery",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "critical",
+      "description": "Dialogs that confirm a destructive or irreversible action say what will happen, to what, and whether it can be undone. The confirm button names the action.",
+      "applies_to": [
+        "dialog",
+        "button"
+      ],
+      "evaluation_criteria": [
+        "Checks that the object and the consequence are named.",
+        "Flags 'Are you sure?' with Yes/No buttons for destructive actions.",
+        "Never removes or softens a warning about irreversibility."
+      ],
+      "exceptions": [
+        "Don't state that an action is irreversible (or reversible) unless the context confirms it."
+      ],
+      "examples": {
+        "positive": "Delete 'Q3 report'? You can't undo this. [Delete] [Cancel]",
+        "negative": "Are you sure? [Yes] [No]"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "UX-FRM-01",
+      "name": "Form labels and instructions are visible and specific",
+      "category": "actionability",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Every field has a visible label. Format requirements are stated before the user types, not only in an error. Placeholder text doesn't replace a label.",
+      "applies_to": [
+        "form",
+        "tooltip"
+      ],
+      "evaluation_criteria": [
+        "Flags fields where the only label is placeholder text.",
+        "Flags format requirements that appear only after an error."
+      ],
+      "exceptions": [
+        "Single-field patterns, such as search, where the purpose is obvious and an accessible name exists (confirm with the designer)."
+      ],
+      "examples": {
+        "positive": "Label: Phone number. Helper text: Include your country code, for example +44.",
+        "negative": "Placeholder only: 'Enter phone'"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        },
+        {
+          "publisher": "W3C",
+          "title": "WCAG 2.2: 3.3.2 Labels or Instructions",
+          "url": "https://www.w3.org/TR/WCAG22/#labels-or-instructions"
+        }
+      ]
+    },
+    {
+      "id": "UX-SUC-01",
+      "name": "Success messages confirm the outcome accurately",
+      "category": "clarity",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Say what was completed, using the same term as the action. Add a next step only if it's useful. Don't claim more than the system did.",
+      "applies_to": [
+        "success",
+        "notification",
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags vague success messages ('Done!', 'Success') when the user may not know what happened.",
+        "Flags success messages that overstate the outcome (for example 'Payment complete' when it's only submitted)."
+      ],
+      "exceptions": [
+        "Inline confirmations next to the control that triggered them, where 'Saved' is enough."
+      ],
+      "examples": {
+        "positive": "Payment sent. It can take up to 2 business days to arrive.",
+        "negative": "Success!"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ],
+      "related_rules": [
+        "MS-TRM-01"
+      ]
+    },
+    {
+      "id": "UX-EMP-01",
+      "name": "Empty states explain and offer a way forward",
+      "category": "actionability",
+      "origin": "ux-practice",
+      "strength": "context-dependent",
+      "default_severity": "minor",
+      "description": "An empty state says why the area is empty and, if the user can act, how to start.",
+      "applies_to": [
+        "empty-state"
+      ],
+      "evaluation_criteria": [
+        "Checks whether the state explains why nothing is shown.",
+        "Checks for a relevant first action when one exists."
+      ],
+      "exceptions": [
+        "Empty results the user can't change, such as 'No new notifications', where a call to action would be noise."
+      ],
+      "examples": {
+        "positive": "No projects yet. Create a project to start tracking work. [Create project]",
+        "negative": "No data"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "UX-NTF-01",
+      "name": "Notifications lead with the change that matters",
+      "category": "information-hierarchy",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Notifications start with what changed for the user, are specific about what and when, and include an action only if one is needed.",
+      "applies_to": [
+        "notification"
+      ],
+      "evaluation_criteria": [
+        "Flags notifications that open with branding or filler.",
+        "Flags vague timing ('soon') where a time is known."
+      ],
+      "exceptions": [
+        "Marketing notifications governed by separate brand guidelines."
+      ],
+      "examples": {
+        "positive": "Your order shipped. It should arrive Thursday.",
+        "negative": "Great news from ShopCo! There's an update about something you did recently."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ],
+      "related_rules": [
+        "MS-CON-03"
+      ]
+    },
+    {
+      "id": "UX-TIP-01",
+      "name": "Helper text adds information the label doesn't",
+      "category": "clarity",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "Tooltips and helper text explain, they don't repeat. Don't put essential information only in a tooltip.",
+      "applies_to": [
+        "tooltip",
+        "form"
+      ],
+      "evaluation_criteria": [
+        "Flags tooltips that restate the label.",
+        "Flags critical requirements hidden in a tooltip."
+      ],
+      "exceptions": [
+        "Icon-only buttons, where the tooltip provides the name."
+      ],
+      "examples": {
+        "positive": "Label: Display name. Tooltip: Other members see this name in comments.",
+        "negative": "Label: Display name. Tooltip: Enter your display name."
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "UX-ONB-01",
+      "name": "Onboarding focuses on one idea per step",
+      "category": "information-hierarchy",
+      "origin": "ux-practice",
+      "strength": "context-dependent",
+      "default_severity": "minor",
+      "description": "Each onboarding step introduces one idea in terms of what the user can do, not a feature list.",
+      "applies_to": [
+        "onboarding"
+      ],
+      "evaluation_criteria": [
+        "Flags onboarding steps that combine several features or lead with feature names over user benefit."
+      ],
+      "exceptions": [
+        "Don't add benefits that aren't confirmed by the context."
+      ],
+      "examples": {
+        "positive": "Share a project with your team so everyone sees the same updates.",
+        "negative": "Introducing Projects, Spaces, Boards and Sync: our most powerful release yet!"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ]
+    },
+    {
+      "id": "UX-LEN-01",
+      "name": "Respect character and space limits",
+      "category": "conciseness",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "Recommendations must fit stated character limits and the space of the component. When a guideline fix doesn't fit, say so instead of proposing text that won't fit.",
+      "applies_to": [
+        "button",
+        "cta",
+        "error",
+        "success",
+        "form",
+        "empty-state",
+        "notification",
+        "onboarding",
+        "tooltip",
+        "dialog",
+        "conversational",
+        "heading",
+        "body"
+      ],
+      "evaluation_criteria": [
+        "Counts characters in every proposed revision when a limit is given.",
+        "Flags original text that exceeds its stated limit."
+      ],
+      "exceptions": [
+        "None: if no revision fits, report that and recommend a design conversation."
+      ],
+      "examples": {
+        "positive": "Limit 20: 'Retry payment' (13 characters)",
+        "negative": "Limit 20: 'Try your payment again' (22 characters)"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Responsive content",
+          "url": "https://learn.microsoft.com/en-us/style-guide/responsive-content"
+        }
+      ]
+    },
+    {
+      "id": "UX-CNS-01",
+      "name": "Labels stay consistent across a flow",
+      "category": "terminology",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "major",
+      "description": "The words on a button, the title of the dialog it opens and the confirmation that follows should use the same verb and object.",
+      "applies_to": [
+        "button",
+        "cta",
+        "dialog",
+        "success",
+        "notification"
+      ],
+      "evaluation_criteria": [
+        "Flags mismatches such as a 'Remove' button that opens a 'Delete item' dialog and ends with 'Item archived'."
+      ],
+      "exceptions": [
+        "The steps really are different actions in the product."
+      ],
+      "examples": {
+        "positive": "[Archive] > 'Archive this chat?' > 'Chat archived'",
+        "negative": "[Remove] > 'Delete this chat?' > 'Chat archived'"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        }
+      ],
+      "related_rules": [
+        "MS-TRM-01"
+      ]
+    },
+    {
+      "id": "UX-CNV-01",
+      "name": "Conversational turns ask one thing at a time",
+      "category": "conversational",
+      "origin": "ux-practice",
+      "strength": "guideline",
+      "default_severity": "minor",
+      "description": "In chat and voice interfaces, each turn asks one question and makes the expected response clear, offering choices when the options are known.",
+      "applies_to": [
+        "conversational"
+      ],
+      "evaluation_criteria": [
+        "Flags turns that ask several questions at once or leave the expected response unclear."
+      ],
+      "exceptions": [
+        "Confirmation turns that restate several captured values for the user to check."
+      ],
+      "examples": {
+        "positive": "Which account is this about? [Checking] [Savings]",
+        "negative": "What's your account, what happened, and when did it start, and have you tried restarting?"
+      },
+      "sources": [
+        {
+          "publisher": "Project author",
+          "title": "UX content practice defined for this project (not from Microsoft). Rationale in the repository at docs/design-decisions.md",
+          "url": null
+        },
+        {
+          "publisher": "Microsoft",
+          "title": "Microsoft Writing Style Guide: Writing for bots",
+          "url": "https://learn.microsoft.com/en-us/style-guide/chatbots-virtual-agents/writing-bots"
+        }
+      ]
+    }
+  ]
+}
