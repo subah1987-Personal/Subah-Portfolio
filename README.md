@@ -13,7 +13,7 @@ I'm a content strategist, UX designer and AI-assisted builder with 16+ years of 
 | --- | --- | --- |
 | [Simplifying AI-powered website creation](projects/ai-website-builder/) | Product UX, AI interaction design | Case study, Figma prototype and [live web prototype](https://subah1987-personal.github.io/Subah-Portfolio/) |
 | [Scaling UX content quality with AI](projects/ai-content-quality-skill/) | Content strategy, AI governance | [Claude Skill](projects/ai-content-quality-skill/content-design-audit/) |
-| [Designing AI support for sensitive financial information](projects/ai-financial-support/) | Conversational design, content strategy | In progress |
+| [Designing AI support for sensitive financial information](projects/ai-financial-support/) | Conversational design, content strategy | In progress, with a working conversation prototype |
 | [Rethinking an everyday digital experience](projects/everyday-experience-redesign/) | Product design, accessibility | In progress |
 
 ## Repository layout
