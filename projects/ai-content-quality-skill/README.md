@@ -24,7 +24,7 @@ Reviewing interface content against guidelines is repetitive, and teams do it in
 - It changes the meaning of regulated text, such as fees and disclosures.
 - It cites rules that don't exist, and presents preferences as standards.
 
-The first version of this Skill showed the same risk. In an early test on 10 enterprise examples, some recommendations assumed product behavior that wasn't confirmed.
+The first version of this Skill showed the same risk. In an early test on 10 enterprise examples, some recommendations assumed product behavior that wasn't confirmed. (That test isn't recorded in this repository, so treat it as unverified history.)
 
 The challenge was to make reviews more consistent without losing the context and judgment that content design needs.
 
@@ -102,7 +102,7 @@ In the final run, all 20 cases reached the expected outcome, and no run in the w
 
 **Limits of this evaluation.** It's a small suite that I wrote and graded myself, run on one model. It shows the Skill behaves as designed in these scenarios. It doesn't measure accuracy on real product content. Two cases remain partial, and both are documented in [test results](evaluation/test-results.md).
 
-**v0.1, for the record.** The first version was tested on 10 enterprise UX examples: 6 revisions, 2 retained and 2 needing more context. Those examples and outputs aren't published, so they're kept as historical observations only, and the 30 rules from that version were replaced by the library above.
+**v0.1, for the record.** The first version was tested on 10 enterprise UX examples: 6 revisions, 2 retained and 2 needing more context. Those examples, outputs and the 30 rules described in the original case study aren't in this repository, so these figures are unverified history, not reproduced results. The v0.1 Skill as published had a short list of house style rules ([preserved here](docs/history/original-skill-v0.1.md)), now HS-01 to HS-05. The 57-rule library above is new in v2.0.
 
 ## Outcome and next steps
 
@@ -118,7 +118,7 @@ Next, I'd:
 
 ## Try it
 
-**Claude.ai.** With code execution on (Settings > Capabilities), zip the Skill folder and upload it under **Plugins > Add > Upload plugin**, or **Customize > Skills > + > Upload a skill**:
+**Claude.ai.** With code execution on (Settings > Capabilities), zip the Skill folder and upload it under **Plugins > Add > Upload plugin**, or **Customize > Skills > + > Create skill > Upload a skill**:
 
 ```bash
 cd projects/ai-content-quality-skill/content-design-audit/skills
