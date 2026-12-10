@@ -35,8 +35,8 @@ export const NODE_LABELS: Record<NodeId, string> = {
 
 /**
  * Exact scripted messages preserved from the Northstar Financial Voiceflow export.
- * Note: Legacy "PayPal's" in Master flow greeting (`6aeeae6d42b464b311cc0cdd`) is aligned to
- * "Northstar Financial's" per portfolio requirements and documented in VOICEFLOW_DIFFERENCES.
+ * Note: Placeholder brand wording in the Master flow greeting (`6aeeae6d42b464b311cc0cdd`) is
+ * aligned to "Northstar Financial's" and documented in VOICEFLOW_DIFFERENCES.
  */
 export const VF_MESSAGES = {
   masterWelcome: {
@@ -605,9 +605,9 @@ export interface VoiceflowDifferenceItem {
 export const VOICEFLOW_DIFFERENCES: VoiceflowDifferenceItem[] = [
   {
     id: 'brand-alignment',
-    area: 'Legacy brand wording in Master welcome',
+    area: 'Placeholder brand name in Master welcome',
     originalVoiceflowState:
-      'The Voiceflow export started from a template where the Master flow greeting, global persona, and unused draft "Buttons" flow still mentioned "PayPal", while all four Journey agents (J1–J4) specify "Northstar Financial".',
+      'The Voiceflow export started from a template where the Master flow greeting, global persona, and unused draft "Buttons" flow still used a placeholder brand name, while all four Journey agents (J1–J4) specify "Northstar Financial".',
     prototypeHandling:
       'The Master welcome message and global assistant identity are aligned to "Northstar Financial" while preserving every sentence and structure of your design.',
   },
