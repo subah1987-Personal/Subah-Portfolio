@@ -168,13 +168,15 @@ export default function App() {
             >
               Journey Overview
             </button>
-            <button
-              type="button"
-              onClick={() => setIsLimitationsOpen(true)}
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Voiceflow Limitations
-            </button>
+            {!IS_STATIC_DEMO && (
+              <button
+                type="button"
+                onClick={() => setIsLimitationsOpen(true)}
+                className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Voiceflow Limitations
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setShowInspector((prev) => !prev)}
@@ -251,6 +253,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
+            {!IS_STATIC_DEMO && (
             <button
               type="button"
               onClick={() => setIsLimitationsOpen(true)}
@@ -258,6 +261,7 @@ export default function App() {
             >
               Limitations
             </button>
+            )}
 
             <button
               type="button"
