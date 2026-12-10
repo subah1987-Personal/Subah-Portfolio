@@ -4,6 +4,8 @@
 
 **Status: in progress**
 
+**[Try the live prototype](https://subah1987-personal.github.io/Subah-Portfolio/ai-financial-support/)** · [Source repository](https://github.com/subah1987-Personal/Northstar-financial-support)
+
 ![The Northstar Financial assistant's welcome message and topic buttons, with the designer testing panel alongside](images/conversation-start.png)
 
 ## Summary
@@ -32,7 +34,8 @@ A **Designer Testing Panel** beside the chat shows the current journey, variable
 | ![The assistant asks whether to prepare a summary for a support specialist](images/human-handoff-consent.png) | ![Overview of the master flow and journeys, with sample messages to test each path](images/journey-overview.png) |
 
 ### How to view it
-See [app/README.md](app/README.md) to run it on your computer. Simulation Mode works without any setup beyond installing dependencies.
+- **Online:** open the [live prototype](https://subah1987-personal.github.io/Subah-Portfolio/ai-financial-support/). It runs in Simulation Mode, because Live AI Mode needs a server with a Gemini API key. It's published with GitHub Pages and updates whenever the `app/` folder changes on `main`.
+- **Locally, with Live AI Mode:** see [app/README.md](app/README.md).
 
 ### Source
 The app was built in Google AI Studio and synced to its own repository, [Northstar-financial-support](https://github.com/subah1987-Personal/Northstar-financial-support). This folder holds a copy of it. The raw Voiceflow export from that repository isn't included here, because the app doesn't load it.

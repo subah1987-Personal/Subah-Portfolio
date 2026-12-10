@@ -25,11 +25,20 @@ export const ChatPane: React.FC<ChatPaneProps> = ({
   onRestart,
 }) => {
   const [draft, setDraft] = useState('');
+  const scrollRef = useRef<HTMLDivElement | null>(null);
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
+    // Scroll only the message list, so the page itself stays put (scrollIntoView
+    // also scrolled the window, which jumped past the header on phones).
+    const el = scrollRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+    // After the first message, also bring the latest reply into view on small
+    // screens, where the message list grows with the page instead of scrolling.
+    if (messages.length > 1) {
+      bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }, [messages.length, isProcessing]);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -67,6 +76,7 @@ export const ChatPane: React.FC<ChatPaneProps> = ({
 
       {/* Scrollable Message Thread */}
       <div
+        ref={scrollRef}
         className="flex-1 overflow-y-auto px-5 py-6 space-y-5"
         role="log"
         aria-live="polite"

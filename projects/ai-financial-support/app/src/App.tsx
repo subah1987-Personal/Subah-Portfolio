@@ -12,6 +12,9 @@ import {
 } from './engine/conversationEngine.ts';
 import type { ConversationState, ExecutionMode, QuickReplyOption } from './types/conversation.ts';
 
+// Set for the GitHub Pages build, which has no server, so only Simulation Mode can run.
+const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
+
 export default function App() {
   const [state, setState] = useState<ConversationState>(() => createInitialState('simulation', 1));
   const [isProcessing, setIsProcessing] = useState(false);
@@ -21,6 +24,7 @@ export default function App() {
   const [geminiConfigured, setGeminiConfigured] = useState<boolean | null>(null);
 
   useEffect(() => {
+    if (IS_STATIC_DEMO) return;
     fetch('/api/health')
       .then((res) => res.json())
       .then((data: { geminiConfigured?: boolean }) => {
@@ -160,10 +164,11 @@ export default function App() {
             <button
               type="button"
               onClick={handleDownloadTranscript}
+              aria-label="Download transcript"
               className="min-h-[40px] px-4 py-2 rounded-lg bg-sky-900 text-white text-xs sm:text-sm font-medium inline-flex items-center gap-2 hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Download className="w-4 h-4" aria-hidden="true" />
-              <span>Download transcript</span>
+              <span className="hidden sm:inline">Download transcript</span>
             </button>
           </div>
         </div>
@@ -195,7 +200,9 @@ export default function App() {
                 type="button"
                 onClick={() => handleModeChange('live_ai')}
                 aria-pressed={state.mode === 'live_ai'}
-                className={`min-h-[34px] px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                disabled={IS_STATIC_DEMO}
+                aria-describedby={IS_STATIC_DEMO ? 'live-ai-unavailable' : undefined}
+                className={`min-h-[34px] px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50 ${
                   state.mode === 'live_ai'
                     ? 'bg-white text-slate-900 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
@@ -204,6 +211,12 @@ export default function App() {
                 Live AI Mode (Gemini)
               </button>
             </div>
+
+            {IS_STATIC_DEMO && (
+              <span id="live-ai-unavailable" className="text-xs text-slate-600">
+                Live AI Mode needs a server with a Gemini API key, so it's off in this online version.
+              </span>
+            )}
 
             {state.mode === 'live_ai' && geminiConfigured === false && (
               <span className="text-xs text-amber-800 font-medium">

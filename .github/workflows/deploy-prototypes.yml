@@ -1,0 +1,72 @@
+name: Deploy prototypes
+
+# Publishes every web prototype to one GitHub Pages site:
+#   /                       AI website builder
+#   /ai-financial-support/  Northstar Financial Support (Simulation Mode only)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'projects/ai-website-builder/app/**'
+      - 'projects/ai-financial-support/app/**'
+      - '.github/workflows/deploy-prototypes.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: projects/ai-website-builder/app/package-lock.json
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build AI website builder
+        working-directory: projects/ai-website-builder/app
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+
+      - name: Build Northstar Financial Support
+        working-directory: projects/ai-financial-support/app
+        env:
+          VITE_STATIC_DEMO: 'true'
+        run: |
+          bun install --frozen-lockfile
+          bun run lint
+          bun run build
+
+      - name: Combine into one site
+        run: |
+          mkdir -p site
+          cp -R projects/ai-website-builder/app/dist/. site/
+          mkdir -p site/ai-financial-support
+          cp -R projects/ai-financial-support/app/dist/. site/ai-financial-support/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
