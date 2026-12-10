@@ -33,6 +33,17 @@ A **Designer Testing Panel** beside the chat shows the current journey, variable
 | --- | --- |
 | ![The assistant asks whether to prepare a summary for a support specialist](images/human-handoff-consent.png) | ![Overview of the master flow and journeys, with sample messages to test each path](images/journey-overview.png) |
 
+### Walkthrough videos
+Five screen recordings of the assistant, each following one path through the conversation. Select a still to open its video.
+
+| | Path | Length |
+| --- | --- | --- |
+| [![Still from walkthrough 1](images/videos/walkthrough-1.png)](videos/walkthrough-1.mp4) | **1. Understanding the restriction, then a shared summary.** The customer asks how the restriction works, prepares a handoff summary, reviews it and agrees to share it. | 0:36 |
+| [![Still from walkthrough 2](images/videos/walkthrough-2.png)](videos/walkthrough-2.mp4) | **2. A typed payment issue, without a summary.** The customer types that a gambling payment went through, asks for specialist support and chooses not to share a summary. | 0:41 |
+| [![Still from walkthrough 3](images/videos/walkthrough-3.png)](videos/walkthrough-3.mp4) | **3. Sensitive support in Live AI Mode.** The customer says they're struggling to control the urge to gamble. The assistant responds with care, offers support options and prepares a summary for a specialist. | 0:43 |
+| [![Still from walkthrough 4](images/videos/walkthrough-4.png)](videos/walkthrough-4.mp4) | **4. A payment went through, then a shared summary.** The customer learns why a payment may not be recognized, asks for specialist support and shares an approved summary. | 0:24 |
+| [![Still from walkthrough 5](images/videos/walkthrough-5.png)](videos/walkthrough-5.mp4) | **5. Speaking to a person without a summary.** The customer asks for a person, declines a summary and continues to the handoff. | 0:17 |
+
 ### How to view it
 - **Online:** open the [live prototype](https://subah1987-personal.github.io/Subah-Portfolio/ai-financial-support/). It runs in Simulation Mode, because Live AI Mode needs a server with a Gemini API key. It's published with GitHub Pages and updates whenever the `app/` folder changes on `main`.
 - **Locally, with Live AI Mode:** see [app/README.md](app/README.md).
