@@ -49,7 +49,9 @@ These are illustrative examples written to show the expected format and level of
 
 | Issue | Rule | Type | Severity |
 | --- | --- | --- | --- |
-| "Heads up" is an idiom and the double exclamation point sets a casual tone for a fee | MS-GLB-01: Avoid idioms and culture-specific references; HS-03: Don't use exclamation points; MS-VT-06: Match tone to the situation | Violation | Minor |
+| "Heads up" is an idiom | MS-GLB-01: Avoid idioms and culture-specific references | Violation | Minor |
+| Double exclamation point | HS-03: Don't use exclamation points | Violation | Minor |
+| The casual opening doesn't suit a fee disclosure | MS-VT-06: Match tone to the situation | Context-dependent | Major (raised: a fee shown just before a payment) |
 
 **Recommended revision:** "A fee of 2.5% (min £3) applies to international transfers, which may take up to 3 business days."
 **Rationale:** Removes only the opening interjection. The fee, minimum, "may" and "up to 3 business days" are unchanged because they're approved, regulated wording.

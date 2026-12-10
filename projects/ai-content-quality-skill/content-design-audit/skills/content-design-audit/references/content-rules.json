@@ -975,11 +975,13 @@
         "body"
       ],
       "evaluation_criteria": [
-        "Flags synonyms for the same object or action within a message or flow (account/profile, remove/delete).",
+        "Flags different names for the same object, feature or setting (account/profile).",
+        "Flags a different verb for an action when the text names or points to a specific control or label (a 'Remove' button confirmed as 'Item deleted').",
         "Checks the content against any product terminology the user supplied."
       ],
       "exceptions": [
-        "The terms really do refer to different things in the product."
+        "The terms really do refer to different things in the product.",
+        "Ordinary verbs in explanatory text that don't refer to a specific control, such as 'change' in a tooltip next to an 'Edit' button. Mention it as optional at most."
       ],
       "examples": {
         "positive": "Delete file? This permanently deletes the file. [Delete]",
@@ -1243,6 +1245,7 @@
       "default_severity": "major",
       "description": "Link text should make sense on its own, without the surrounding text. Avoid 'click here' and 'learn more' when it's ambiguous.",
       "applies_to": [
+        "button",
         "cta",
         "error",
         "tooltip",
@@ -2302,7 +2305,8 @@
         "cta",
         "dialog",
         "success",
-        "notification"
+        "notification",
+        "tooltip"
       ],
       "evaluation_criteria": [
         "Flags mismatches such as a 'Remove' button that opens a 'Delete item' dialog and ends with 'Item archived'."
