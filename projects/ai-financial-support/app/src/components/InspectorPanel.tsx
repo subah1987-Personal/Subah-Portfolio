@@ -8,6 +8,9 @@ import {
   XCircle,
 } from 'lucide-react';
 import { JOURNEY_LABELS, NODE_LABELS, VOICEFLOW_DIFFERENCES } from '../data/voiceflowSpec.ts';
+
+// The online (GitHub Pages) build leaves out the Voiceflow audit notes.
+const IS_STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
 import type { ConversationState } from '../types/conversation.ts';
 
 interface InspectorPanelProps {
@@ -79,7 +82,9 @@ export const InspectorPanel: React.FC<InspectorPanelProps> = ({ state }) => {
               { id: 'transitions', label: 'Trace' },
               { id: 'differences', label: 'VF Audit' },
             ] as const
-          ).map((tab) => (
+          )
+            .filter((tab) => !IS_STATIC_DEMO || tab.id !== 'differences')
+            .map((tab) => (
             <button
               key={tab.id}
               type="button"

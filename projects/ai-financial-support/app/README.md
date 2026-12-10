@@ -20,7 +20,7 @@ With npm instead, run `npm install --legacy-peer-deps` and then `npm run dev`.
 - **Live AI Mode** calls Gemini through the server. To use it, copy `.env.example` to `.env` and set `GEMINI_API_KEY` to your own key. Never commit that file: `.env*` files are ignored by git.
 
 ## Online version
-The [online version](https://subah1987-personal.github.io/Subah-Portfolio/ai-financial-support/) is a static build with `VITE_STATIC_DEMO=true`, which turns off Live AI Mode and the server calls. The `Deploy prototypes` GitHub Actions workflow builds it and publishes it next to the AI website builder prototype.
+The [online version](https://subah1987-personal.github.io/Subah-Portfolio/ai-financial-support/) is a static build with `VITE_STATIC_DEMO=true`, which turns off Live AI Mode and the server calls. The `Deploy prototypes` GitHub Actions workflow builds it and publishes it next to the AI website builder prototype. The walkthrough videos page is a static file in `public/walkthroughs/`.
 
 ## Scripts
 - `bun run dev` starts the server with the app on port 3000.

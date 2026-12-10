@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Walkthrough videos · Northstar Financial Support Prototype</title>
+    <meta name="description" content="Screen recordings of five conversation paths through the Northstar Financial support assistant, a conversation design prototype by Subah Shekar." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: 'DM Sans', system-ui, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.55; }
+      .bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 8px 20px; background: #0c4a6e; color: #e0f2fe; font-size: 13px; }
+      .bar strong { color: #fff; font-weight: 600; }
+      .bar nav { display: flex; gap: 16px; margin-left: auto; }
+      .bar a { color: #bae6fd; text-underline-offset: 2px; }
+      .bar a:hover { color: #fff; }
+      a:focus-visible, video:focus-visible { outline: 2px solid #0369a1; outline-offset: 3px; }
+      main { max-width: 960px; margin: 0 auto; padding: 40px 20px 64px; }
+      h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 4vw, 34px); line-height: 1.2; margin: 0 0 12px; letter-spacing: -0.01em; }
+      .lede { margin: 0 0 36px; color: #475569; max-width: 680px; }
+      section { margin: 0 0 40px; scroll-margin-top: 16px; }
+      h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; margin: 0 0 6px; }
+      section p { margin: 0 0 14px; color: #334155; max-width: 720px; }
+      .meta { color: #64748b; font-size: 14px; }
+      video { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid #e2e8f0; background: #fff; box-shadow: 0 1px 2px rgb(15 23 42 / 0.06); }
+      footer { border-top: 1px solid #e2e8f0; padding-top: 20px; color: #64748b; font-size: 14px; }
+      footer a { color: #0369a1; }
+    </style>
+  </head>
+  <body>
+    <div class="bar" role="note">
+      <span><strong>Concept prototype by Subah Shekar</strong></span>
+      <nav aria-label="Prototype links">
+        <a href="../">Try the prototype</a>
+        <a href="https://github.com/subah1987-Personal/Subah-Portfolio/tree/main/projects/ai-financial-support">Read the case study</a>
+      </nav>
+    </div>
+    <main>
+      <h1>Walkthrough videos</h1>
+      <p class="lede">Five screen recordings of the Northstar Financial support assistant, each following one path through the conversation. The videos have no sound.</p>
+
+      <section id="walkthrough-1">
+        <h2>1. Understanding the restriction, then a shared summary</h2>
+        <p>The customer asks how the restriction works, prepares a handoff summary, reviews it and agrees to share it. <span class="meta">0:36</span></p>
+        <video controls muted playsinline preload="metadata" poster="walkthrough-1.jpg" src="walkthrough-1.mp4" aria-label="Walkthrough 1: understanding the restriction, then a shared summary"></video>
+      </section>
+
+      <section id="walkthrough-2">
+        <h2>2. A typed payment issue, without a summary</h2>
+        <p>The customer types that a gambling payment went through, asks for specialist support and chooses not to share a summary. <span class="meta">0:41</span></p>
+        <video controls muted playsinline preload="metadata" poster="walkthrough-2.jpg" src="walkthrough-2.mp4" aria-label="Walkthrough 2: a typed payment issue, without a summary"></video>
+      </section>
+
+      <section id="walkthrough-3">
+        <h2>3. Sensitive support in Live AI Mode</h2>
+        <p>The customer says they're struggling to control the urge to gamble. The assistant responds with care, offers support options and prepares a summary for a specialist. <span class="meta">0:43</span></p>
+        <video controls muted playsinline preload="metadata" poster="walkthrough-3.jpg" src="walkthrough-3.mp4" aria-label="Walkthrough 3: sensitive support in Live AI Mode"></video>
+      </section>
+
+      <section id="walkthrough-4">
+        <h2>4. A payment went through, then a shared summary</h2>
+        <p>The customer learns why a payment may not be recognized, asks for specialist support and shares an approved summary. <span class="meta">0:24</span></p>
+        <video controls muted playsinline preload="metadata" poster="walkthrough-4.jpg" src="walkthrough-4.mp4" aria-label="Walkthrough 4: a payment went through, then a shared summary"></video>
+      </section>
+
+      <section id="walkthrough-5">
+        <h2>5. Speaking to a person without a summary</h2>
+        <p>The customer asks for a person, declines a summary and continues to the handoff. <span class="meta">0:17</span></p>
+        <video controls muted playsinline preload="metadata" poster="walkthrough-5.jpg" src="walkthrough-5.mp4" aria-label="Walkthrough 5: speaking to a person without a summary"></video>
+      </section>
+
+      <footer>
+        Northstar Financial is fictional. No real financial accounts or live representatives are connected.
+        <a href="../">Try the prototype yourself</a>.
+      </footer>
+    </main>
+  </body>
+</html>

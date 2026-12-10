@@ -107,6 +107,31 @@ export default function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+      {/* Portfolio context for visitors arriving from a job application */}
+      <div
+        role="note"
+        className="bg-sky-900 text-sky-100 text-xs sm:text-[13px] px-4 sm:px-6 py-2 flex flex-wrap items-center gap-x-4 gap-y-1"
+      >
+        <span className="font-semibold text-white">Concept prototype by Subah Shekar</span>
+        <span className="text-sky-200">Pick a topic or type a message to try a conversation path.</span>
+        <span className="flex gap-4 sm:ml-auto">
+          <a
+            href="https://github.com/subah1987-Personal/Subah-Portfolio/tree/main/projects/ai-financial-support"
+            target="_blank"
+            rel="noreferrer"
+            className="underline underline-offset-2 text-sky-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
+          >
+            Read the case study
+          </a>
+          <a
+            href="walkthroughs/"
+            className="underline underline-offset-2 text-sky-200 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-200"
+          >
+            Watch walkthroughs
+          </a>
+        </span>
+      </div>
+
       {/* Three-Zone Top Bar */}
       <header className="bg-white border-b border-slate-200">
         <div className="max-w-[1440px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
@@ -143,13 +168,15 @@ export default function App() {
             >
               Journey Overview
             </button>
-            <button
-              type="button"
-              onClick={() => setIsLimitationsOpen(true)}
-              className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Voiceflow Limitations
-            </button>
+            {!IS_STATIC_DEMO && (
+              <button
+                type="button"
+                onClick={() => setIsLimitationsOpen(true)}
+                className="hover:text-slate-900 hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                Voiceflow Limitations
+              </button>
+            )}
             <button
               type="button"
               onClick={() => setShowInspector((prev) => !prev)}
@@ -226,6 +253,7 @@ export default function App() {
           </div>
 
           <div className="flex items-center gap-2.5 flex-wrap">
+            {!IS_STATIC_DEMO && (
             <button
               type="button"
               onClick={() => setIsLimitationsOpen(true)}
@@ -233,6 +261,7 @@ export default function App() {
             >
               Limitations
             </button>
+            )}
 
             <button
               type="button"

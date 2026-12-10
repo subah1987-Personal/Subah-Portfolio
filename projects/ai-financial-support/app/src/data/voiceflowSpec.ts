@@ -609,7 +609,7 @@ export const VOICEFLOW_DIFFERENCES: VoiceflowDifferenceItem[] = [
     originalVoiceflowState:
       'The Voiceflow export started from a template where the Master flow greeting, global persona, and unused draft "Buttons" flow still used a placeholder brand name, while all four Journey agents (J1–J4) specify "Northstar Financial".',
     prototypeHandling:
-      'The Master welcome message and global assistant identity are aligned to "Northstar Financial" while preserving every sentence and structure of your design.',
+      'The Master welcome message and global assistant identity are aligned to "Northstar Financial" while preserving every sentence and structure of the original design.',
   },
   {
     id: 'disconnected-playbooks',
@@ -641,7 +641,7 @@ export const VOICEFLOW_DIFFERENCES: VoiceflowDifferenceItem[] = [
     originalVoiceflowState:
       'The export defines ElevenLabs voice TTS, Deepgram speech recognition, gpt-6-luna / Claude model fallbacks, a Knowledge Base tool (with no uploaded documents), and a Web Search tool.',
     prototypeHandling:
-      'This prototype runs as an accessible text chat web app. Live AI mode uses Google Gemini server-side with your exact playbook instructions instead of Voiceflow-hosted LLMs, Voiceflow KB, or voice audio.',
+      'This prototype runs as an accessible text chat web app. Live AI mode uses Google Gemini server-side with the exact playbook instructions instead of Voiceflow-hosted LLMs, Voiceflow KB, or voice audio.',
   },
   {
     id: 'message-cleanup',
