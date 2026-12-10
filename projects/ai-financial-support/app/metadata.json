@@ -1,0 +1,6 @@
+{
+  "name": "Northstar Financial Support Prototype",
+  "description": "Interactive conversation design portfolio prototype for Northstar Financial gambling payment restrictions, built from a Voiceflow export with Simulation and Gemini Live AI modes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
