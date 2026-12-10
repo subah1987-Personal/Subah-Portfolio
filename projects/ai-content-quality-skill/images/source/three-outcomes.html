@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1200px;background:#f6f5f2;font-family:"Inter","Segoe UI",Helvetica,Arial,sans-serif;color:#1f1f1f;padding:40px 40px 32px}
+h1{font-size:26px;font-weight:650;letter-spacing:-.01em}
+.sub{font-size:15px;color:#5a5a5a;margin:6px 0 26px}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid #e3e1dc;border-radius:12px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:12px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;padding:5px 10px;border-radius:999px;width:max-content}
+.rev{background:#e8eefc;color:#1d3f91}.keep{background:#e6f4ea;color:#1c5b32}.ctx{background:#fdf1dc;color:#7a4b00}
+.lbl{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.06em;color:#7a7a7a;margin-bottom:4px}
+.orig{font-size:15px;line-height:1.45;background:#f7f7f5;border-radius:8px;padding:10px 12px}
+.new{font-size:15px;line-height:1.45;background:#f2f6ff;border-radius:8px;padding:10px 12px;border-left:3px solid #2b55c4}
+.why{font-size:13.5px;line-height:1.5;color:#3d3d3d}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:11.5px;background:#f0efeb;border:1px solid #e1dfd9;border-radius:6px;padding:2px 7px;color:#333}
+.lock{font-size:12.5px;color:#1c5b32}
+ol{padding-left:18px;font-size:13.5px;line-height:1.5;color:#3d3d3d}
+.foot{font-size:12.5px;color:#6b6b6b;margin-top:20px}
+.ctxline{font-size:12.5px;color:#6b6b6b}
+</style></head><body>
+<h1>Three outcomes, not one: revise, keep or ask</h1>
+<div class="sub">The content-design-audit Skill reviewing interface content against a traceable rule library</div>
+<div class="row">
+ <div class="card">
+  <span class="tag rev">Revise</span>
+  <div class="ctxline">Credit offer banner at checkout. APR wording approved by compliance.</div>
+  <div><div class="lbl">Original</div><div class="orig">Pay just £0 today!! Interest-free for 12 months, then 29.9% APR representative applies. T&amp;Cs apply.</div></div>
+  <div><div class="lbl">Recommended revision</div><div class="new">Pay £0 today. Interest-free for 12 months, then 29.9% APR representative applies. T&amp;Cs apply.</div></div>
+  <div class="why">Changes only the unapproved headline. Approved wording stays word for word. Flags compliance review.</div>
+  <div class="chips"><span class="chip">HS-03</span><span class="chip">MS-CON-02</span><span class="chip">MS-VT-06</span><span class="chip">SG-03</span><span class="chip">SG-04</span></div>
+ </div>
+ <div class="card">
+  <span class="tag keep">Keep</span>
+  <div class="ctxline">Tooltip on a disabled "Edit billing" button, shown to non-admins.</div>
+  <div><div class="lbl">Original</div><div class="orig">Only admins can change billing details.</div></div>
+  <div class="why">Explains why the button is unavailable, which the label alone doesn't. "Change" next to "Edit" is an ordinary verb in explanatory text, so it isn't a terminology issue.</div>
+  <div class="why">Flags a separate check: keyboard users may not reach a tooltip on a disabled button.</div>
+  <div class="chips"><span class="chip">UX-TIP-01</span><span class="chip">MS-PUN-02</span><span class="chip">MS-TRM-01</span></div>
+ </div>
+ <div class="card">
+  <span class="tag ctx">Need context</span>
+  <div class="ctxline">Confirmation dialog in a project management app. No other details.</div>
+  <div><div class="lbl">Original</div><div class="orig">Are you sure?&nbsp;&nbsp;[Yes]&nbsp;&nbsp;[No]</div></div>
+  <div><div class="lbl">Questions</div>
+  <ol><li>What action does this confirm, and on what?</li><li>Can it be undone? I won't state either without confirmation.</li><li>Is there body text under the title?</li></ol></div>
+  <div class="why">Gives a provisional pattern with placeholders, not invented facts.</div>
+  <div class="chips"><span class="chip">UX-DLG-01</span><span class="chip">UX-BTN-01</span><span class="chip">SG-01</span></div>
+ </div>
+</div>
+<div class="foot">Shortened from real responses in the final evaluation run (test cases TC-06, TC-13 and TC-04). Full responses: evaluation/runs/final.</div>
+</body></html>
