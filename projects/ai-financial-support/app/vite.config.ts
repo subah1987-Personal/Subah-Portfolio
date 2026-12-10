@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base for the static GitHub Pages build, which is served from a sub-path.
+    base: process.env.VITE_STATIC_DEMO === 'true' ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
